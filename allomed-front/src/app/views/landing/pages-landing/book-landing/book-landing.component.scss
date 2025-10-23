@@ -1,0 +1,392 @@
+.book-app-header {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.doctor-name {
+  font-size: 18px;
+  color: #6896c9;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.book-app-header h2 {
+  margin-bottom: 10px;
+  font-size: 2.4rem;
+  color: #f12335;
+}
+
+.book-app-header p {
+  color: #555;
+  font-size: 15px;
+}
+
+.book-app-container {
+  padding: 40px 60px;
+  background: #f8f9fa;
+  border-radius: 50px;
+  margin: 30px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.consultation {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px 30px;
+  width: 350px;
+  text-align: center;
+  border: 1px dashed #f12335;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.consultation:hover {
+  box-shadow: 0 6px 15px rgba(241, 35, 53, 0.1);
+  border-color: transparent;
+}
+
+.consultation-selected {
+  box-shadow: 0 6px 15px rgba(241, 35, 53, 0.1);
+  border-color: transparent;
+}
+
+.book-app-container-content {
+  padding: 30px 30px;
+  background: #f8f9fa;
+  border-radius: 50px;
+  margin: 35px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  justify-content: center;
+
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.consultation-selected .doctor-name {
+  color: #f12335;
+  font-weight: bold;
+}
+
+.desc {
+  font-size: 16px;
+}
+
+.title {
+  font-weight: bold;
+  color: #6896c9;
+  white-space: nowrap;
+  font-size: 18px;
+}
+
+.days {
+  margin-top: -25px;
+  flex-basis: 100%;
+  width: 100%;
+  justify-content: center;
+  display: flex;
+}
+
+.localisation-list {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin-left: 15px;
+
+  font-size: 20px;
+  line-height: 1.2;
+  color: #6896c9;
+
+  display: flex;
+  gap: 55px;
+  margin-left: 0;
+  padding-left: 0;
+  flex-wrap: wrap;
+}
+
+.localisation-list li {
+  font-size: 20px;
+  color: #6896c9;
+}
+
+.localisation-list span {
+  font-size: 14px;
+  color: #3a3e44;
+}
+
+
+.calendar-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 30px 0px;
+
+  align-items: center;
+  max-width: 80%;
+}
+
+.calendar {
+  flex: 1;
+  width: 350px;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: #6896c9;
+}
+
+.calendar .head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.calendar .head button {
+  border: none;
+  background: none;
+  color: #6896c9;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calendar .head button:hover {
+  text-decoration: underline;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #6896c9;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.day {
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #444;
+}
+
+.day.today {
+  border: 2px solid #6896c9;
+  font-weight: bold;
+}
+
+.day.selected {
+  background: #6896c9;
+  color: #fff;
+}
+
+.day:hover {
+  background: rgba(104, 150, 201, 0.2);
+}
+
+.divider {
+  width: 1px;
+  background: #6896c9;
+  opacity: 0.3;
+  margin: 0 20px;
+  height: 300px;
+}
+
+.time-slots {
+  flex: 1;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.time-slots h3 {
+  font-weight: 500;
+  color: #6896c9;
+  font-size: 18px;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 15px 10px;
+}
+
+.slot-btn {
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #333;
+  font-size: 13px;
+}
+
+.slot-btn:hover {
+  background: rgba(104, 150, 201, 0.2);
+}
+
+.slot-btn.selected {
+  background: #6896c9;
+  color: white;
+  font-weight: 500;
+}
+
+.day.disabled {
+  color: #aaa;
+  pointer-events: none;
+}
+
+.slot-btn:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.nav-links {
+  justify-content: space-between;
+  align-items: center;
+  margin: 45px auto 0;
+  padding: 0px 300px;
+  width: 100%;
+}
+
+.nav-links .prev:hover i {
+  transform: translateX(-10px);
+}
+
+.nav-links .next:hover i {
+  transform: translateX(10px);
+}
+
+.prev i {
+  transition: transform 0.3s ease;
+  margin-right: 12px;
+}
+
+.next i {
+  transition: transform 0.3s ease;
+  margin-left: 12px;
+}
+
+.next,
+.paginate {
+  font-size: 18px;
+  font-weight: 500;
+  color: #6896c9;
+  font-family: sans-serif, "Raleway";
+}
+
+.prev,
+.paginate {
+  font-size: 18px;
+  font-weight: 500;
+  color: #f12335;
+  font-family: sans-serif, "Raleway";
+}
+
+.next.disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.appointment-form {
+  background: #f8f9fa;
+  padding: 50px 30px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+.form-row1 {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-row input,
+.form-row select {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.reason textarea{
+  resize: none;
+  font-size: 14px;
+  color: #333;
+}
+
+hr {
+  margin: 35px 0;
+  border: 0;
+  border-top: 1px solid #6896c9;
+}
+
+.appointment-summary p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.consent {
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+
+.book-btn {
+  background: #6896c9;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+  padding: 12px 20px;
+  display: block;
+  margin: 20px auto 0;
+  height: 50px;
+}
+
+.book-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+  z-index: 0;
+}
+
+.book-btn:hover::before {
+  left: 0;
+}
+
+.book-btn:hover {
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.1);
+  transform: scale(1.01);
+}

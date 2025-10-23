@@ -1,0 +1,46 @@
+<section id="doctor" class="team-section pt-150 pb-150">
+  <div class="shape shape-5">
+    <img src="/assets/img/shapes/shape-2.svg" alt="">
+  </div>
+  <div class="shape shape-6">
+    <img src="/assets/img/shapes/shape-5.svg" alt="">
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-8 mx-auto">
+        <div class="section-title text-center mb-55">
+          <span class="wow fadeInDown red-color" data-wow-delay=".2s">Doctors</span>
+          <h2 class="mb-15 wow fadeInUp blue-color" data-wow-delay=".4s">Meet Our Doctors</h2>
+          <p class="wow fadeInUp" data-wow-delay=".6s">
+            AlloMed connects you with board-certified physicians across 30+ specialties. Each doctor is rigorously
+            verified, ensuring expert care through secure telehealth consultations tailored to your health needs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctors-container" *ngIf="doctors">
+      <div *ngFor="let doc of doctors" class="doctor-card">
+        <div class="doctor-image cursor-pointer" [routerLink]="['profile/', doc.username]">
+          <img [src]="doc.img" alt="{{ doc.username }}" class="cover-image">
+          <div class="circle-badge"></div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr {{ doc.firstName || '' }} {{ doc.lastName || '' }}</h3>
+          <p class="specialty">{{ doc.speciality?.displayName }}</p>
+          <a class="read-more cursor-pointer" [routerLink]="['book-app/', doc.username]">Book Consultation<i
+              class="lni lni-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top: 4%;">
+      <div class="col-xl-8 mx-auto">
+        <div class="section-title text-center mb-55">
+          <a rel="nofollow" routerLink="doctor" class="btn theme-btn">More Doctors</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

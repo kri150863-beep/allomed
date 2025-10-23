@@ -1,0 +1,264 @@
+<page-title subtitle="Consultation" title="New" />
+
+<div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+  <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+    <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+    <div class="lh-1">{{ messageAlert }}</div>
+  </ngb-alert>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+
+      <form [formGroup]="consultationForm" (ngSubmit)="save()">
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between mb-4">
+            <div class="text-end">
+              <img [src]="imageUrl ?? 'assets/images/users/doctors/dr-one.jpg'" alt="qr-code-image" height="100"
+                width="100">
+            </div>
+            <div class="text-end">
+              <span class="badge bg-success-subtle text-success px-1 fs-12 mb-3">{{ consultation.paymentStatus }}</span>
+              <h3 class="m-0 fw-bolder fs-20">Fee: {{ appointment?.currency +' '+
+                appointment?.fee }}</h3>
+            </div>
+          </div>
+
+          <div class="row">
+
+            <div class="col-lg-4">
+              <div class="mb-4">
+                <h6 class="fs-14 mb-2">
+                  Name :
+                  <span class="fw-bold pb-1 text-uppercase">
+                    {{ appointment?.applicant.lastName }}
+                    {{ appointment?.applicant.firstName }}
+                  </span>
+                </h6>
+                <h6 class="fs-14 mb-2 lh-base">
+                  Date of Birth :
+                  <span class="text-muted">
+                    {{ appointment?.applicant.birthdate }}
+                  </span>
+                </h6>
+                <h6 class="fs-14 mb-2 lh-base">
+                  Phone :
+                  <span class="text-muted">
+                    {{ appointment?.applicant.phone }}
+                  </span>
+                </h6>
+                <h6 class="fs-14 mb-2 lh-base">
+                  Gender :
+                  <span class="text-muted">
+                    {{ appointment?.applicant.gender }}
+                  </span>
+                </h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="mb-4">
+                <h6 class="fs-14 mb-2 lh-base">
+                  Email :
+                  <span class="text-muted">
+                    {{ appointment?.applicant.email }}
+                  </span>
+                </h6>
+                <h6 class="fs-14 mb-2">
+                  address :
+                  <span class="text-muted">
+                    {{ appointment?.applicant.address }}
+                    {{ appointment?.applicant.area }}
+                    {{ appointment?.applicant.city }}
+                  </span>
+                </h6>
+                <h6 class="fs-14 mb-2 lh-base">
+                  Type Appointment :
+                  <span class="text-muted">
+                    {{ _formatTypeAppointment(appointment?.typeAppointment) }}
+                  </span>
+                </h6>
+                <h6 class="fs-14 mb-2 lh-base">
+                  Reason :
+                  <span class="text-muted">
+                    <i>
+                      {{ _formatTypeAppointment(appointment?.reasonApplication) }}
+                    </i>
+                  </span>
+                </h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 text-end">
+              <img src="assets/images/png/qr-code.png" alt="qr-code-image" height="100">
+            </div>
+          </div>
+        </div>
+
+        <div class="p-2 text-center bg-light bg-opacity-30">
+          PRESCRIPTION
+        </div>
+
+        <div class="ml-1 row">
+          <div class="card-body col-lg-4">
+            <h6 class="fs-14">
+              Consultation Date :
+              <span class="text-muted">
+                {{ consultationDate | date: 'dd MMM yyyy' }}
+              </span>
+            </h6>
+          </div>
+          <div class="row card-body col-lg-4">
+            <div class="col-auto d-flex align-items-center">
+              <h6 class="fs-14 mb-0">payment Status :</h6>
+            </div>
+            <div class="col">
+              <select class="form-select" formControlName="paymentStatus" id="paymentStatus">
+                <option value="{{ payment.value }}" *ngFor="let payment of paymentStatus">{{ payment.key }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="row card-body col-lg-4">
+            <div class="col-auto d-flex align-items-center">
+              <h6 class="fs-14 mb-0">Next Appointment Date:</h6>
+            </div>
+            <div class="col">
+              <input formControlName="nextAppointmentDate" mwlFlatpickr type="text" class="form-control"
+                data-provider="flatpickr" data-date-format="d M, Y">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ml-1 row">
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Symptoms : </span>
+            <textarea [ngClass]="{ 'is-invalid': submitted && formValues['symptoms'].errors }" rows="5"
+              formControlName="symptoms" class="form-control" id="symptoms" placeholder="Enter the Symptoms"></textarea>
+            <div *ngIf="submitted && formValues['symptoms'].errors" class="invalid-feedback">
+              <span *ngIf="formValues['symptoms'].errors['required']">required.</span>
+            </div>
+          </div>
+
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Medical Prescription : </span>
+            <textarea [ngClass]="{ 'is-invalid': submitted && formValues['medicalPrescription'].errors }" rows="5"
+              formControlName="medicalPrescription" class="form-control" id="medicalPrescription"
+              placeholder="Enter the Medical Prescription"></textarea>
+
+            <div *ngIf="submitted && formValues['medicalPrescription'].errors" class="invalid-feedback">
+              <span *ngIf="formValues['medicalPrescription'].errors['required']">required.</span>
+            </div>
+          </div>
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Diagnosis : </span>
+            <textarea [ngClass]="{ 'is-invalid': submitted && formValues['diagnosis'].errors }" rows="5"
+              formControlName="diagnosis" class="form-control" id="diagnosis"
+              placeholder="Enter the Diagnosis"></textarea>
+
+            <div *ngIf="submitted && formValues['diagnosis'].errors" class="invalid-feedback">
+              <span *ngIf="formValues['diagnosis'].errors['required']">required.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ml-1 row">
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Consultation Summary : </span>
+            <textarea [ngClass]="{ 'is-invalid': submitted && formValues['consultationSummary'].errors }" rows="5"
+              formControlName="consultationSummary" class="form-control" id="consultationSummary"
+              placeholder="Enter the Consultation Summary"></textarea>
+
+            <div *ngIf="submitted && formValues['consultationSummary'].errors" class="invalid-feedback">
+              <span *ngIf="formValues['consultationSummary'].errors['required']">required.</span>
+            </div>
+          </div>
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Medical History : </span>
+            <textarea rows="5" formControlName="medicalHistory" class="form-control" id="medicalHistory"
+              placeholder="Enter the medical history"></textarea>
+          </div>
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Ongoing Treatments : </span>
+            <textarea rows="5" formControlName="ongoingTreatments" class="form-control" id="ongoingTreatments"
+              placeholder="Enter the Ongoing Treatments"></textarea>
+          </div>
+        </div>
+
+        <div class="ml-1 row">
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Performed Examinations : </span>
+            <textarea rows="5" formControlName="performedExaminations" class="form-control" id="performedExaminations"
+              placeholder="Enter the Performed Examinations"></textarea>
+          </div>
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Allergies : </span>
+            <textarea rows="5" formControlName="allergies" class="form-control" id="allergies"
+              placeholder="Enter the allergies"></textarea>
+          </div>
+          <div class="card-body col-lg-4">
+            <span class="fs-12 fw-bold text-uppercase">Recommendations : </span>
+            <textarea rows="5" formControlName="recommendations" class="form-control" id="recommendations"
+              placeholder="Enter the Recommendations"></textarea>
+          </div>
+        </div>
+
+        <br>
+        <div class="p-2 text-center bg-light bg-opacity-30">
+          FILES ATTACHED
+        </div>
+
+        <div class="row">
+          <div class="ml-1 card-body d-flex align-items-center gap-2">
+            <div class="card-body border-f">
+              <p class="text-muted">
+                Upload files here
+              </p>
+
+              <input type="file" (change)="onFilesSelected($event)" multiple />
+              <div class="preview-container">
+                <div class="file-preview" *ngFor="let file of previewFiles; let i = index">
+                  <ng-container *ngIf="file.isImage; else nonImageTemplate">
+                    <div class="file-box">
+                      <img [src]="file.dataURL" [alt]="file.name" />
+                    </div>
+                  </ng-container>
+
+                  <ng-template #nonImageTemplate>
+                    <div class="file-box">
+                      <div class="file-icon">📄</div>
+                    </div>
+                  </ng-template>
+                  <p>{{ file.name }}</p>
+                  <button type="button" class="rmv" (click)="removeFile(i)">Remove</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="d-flex justify-content-center gap-2">
+            <a (click)="cancel()" class="btn btn-light gap-1"><i class="ti ti-circle-dashed-x fs-16"></i>Cancel</a>
+            @if(loading){
+            <button class="btn btn-primary" type="button" disabled>
+              <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+              Loading...
+            </button>
+            } @else {
+            <button class="btn btn-primary gap-1" type="submit">
+              <i class="ti ti-device-floppy fs-16"></i>&nbsp;
+              Add
+            </button>
+            }
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,149 @@
+.about-container {
+  padding: 40px 60px;
+  background: #f8f9fa;
+  border-radius: 50px;
+  margin: 30px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.about-header h2 {
+  color: #f12335;
+  margin-bottom: 10px;
+  font-size: 2.4rem;
+}
+
+.about-header p {
+  color: #6B7280;
+  margin-top: -10px;
+  font-size: medium;
+}
+
+.about-feat-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 20px;
+}
+
+.about-feat {
+  padding: 40px 30px;
+  background: #f8f9fa;
+  border-radius: 50px 50px 0 50px;
+  margin: 30px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-height: 260px;
+}
+
+.about-icon {
+  color: #f12335;
+  font-size: 40px;
+}
+
+.about-feat p {
+  margin-top: 35px;
+  color: #6896c9;
+  font-size: 2.5em;
+  font-weight: bolder;
+}
+
+.title {
+  margin-top: -15px;
+  color: #6896c9;
+  font-size: 1.5em;
+  font-weight: bolder;
+}
+
+.desc {
+  margin-top: 5px;
+  color: #6896c9;
+  line-height: 1.2;
+}
+
+.about-icon {
+  display: inline-block;
+}
+
+.about-icon:hover {
+  animation: boomerangY 0.6s ease-in-out;
+}
+
+@keyframes boomerangY {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-10px); }
+  60%  { transform: translateY(10px); }
+  100% { transform: translateY(0); }
+}
+
+.details {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: 1.5fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.details-left p {
+  color: #333!important;
+  font-size: large!important;
+}
+
+.details-left span {
+  color: #6896c9;
+  margin: 10px 0;
+  font-size: 1.5em!important;
+}
+
+.subtitle {
+  color: #f12335;
+  font-weight: 350;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.about-title{
+  color: #6896c9;
+}
+
+.vision p,
+.mission p {
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: #6896c9;
+  margin-bottom: 30px;
+}
+
+.vision span,
+.mission span {
+  font-weight: 700;
+}
+
+.quote {
+  font-size: 4.5rem;
+  color: #f12335;
+  font-style: italic;
+  margin: 20px 0;
+}
+
+.top-quote {
+  margin-bottom: 30px;
+}
+
+.bottom-quote {
+  text-align: right;
+  margin-top: 30px;
+}
+
+.details-right {
+  color: #333;
+}
+
+.details-title {
+  color: #a02255;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.vision, .mission {
+  margin-left: 40px;
+}

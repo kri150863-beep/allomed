@@ -1,0 +1,110 @@
+.doctor-search-container {
+  padding: 40px 60px;
+  background: #f8f9fa;
+  border-radius: 50px;
+  margin: 30px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.search-header h2 {
+  color: #f12335;
+  margin-bottom: 10px;
+  font-size: 2.4rem;
+}
+
+.search-header p {
+  color: #6B7280;
+  margin-top: -10px;
+  font-size: medium;
+}
+
+.theme-btn {
+  display: inline-block;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  padding: 18px 40px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease-out 0s;
+  color: white;
+  background-color: #6896c9;
+}
+
+.border-none {
+  border: none;
+}
+
+.faq-item h5 button {
+  box-shadow: none !important;
+}
+
+.form-label {
+    width: 100%;
+    border: 1px solid #8C96A7;
+    border-radius: 10px;
+    padding: 16px 25px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 25px;
+    color: #8C96A7;
+    -webkit-transition: all 0.3s ease-out 0s;
+    transition: all 0.3s ease-out 0s;
+}
+
+.form-select {
+    width: 100%;
+    border: 1px solid #8C96A7;
+    border-radius: 10px;
+    padding: 16px 25px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 25px;
+    color: #8C96A7;
+    -webkit-transition: all 0.3s ease-out 0s;
+    transition: all 0.3s ease-out 0s;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238C96A7'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 25px center;
+    background-size: 12px;
+}
+
+.form-label:focus,
+.form-select:focus {
+    border-color: #6896c9;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.2);
+}
+
+.form-label,
+.form-select {
+    width: 100%;
+    border: 1px solid #8C96A7;
+    border-radius: 10px;
+    padding: 16px 25px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 25px;
+    color: #8C96A7;
+    -webkit-transition: all 0.3s ease-out 0s;
+    transition: all 0.3s ease-out 0s;
+}
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg...");
+    background-repeat: no-repeat;
+    background-position: right 25px center;
+    background-size: 12px;
+}
+
+textarea {
+  resize: none;
+}
+
+.faq-section {
+  margin-top: 80px;
+}

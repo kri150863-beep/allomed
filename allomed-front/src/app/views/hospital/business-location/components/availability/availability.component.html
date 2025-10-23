@@ -1,0 +1,327 @@
+<div class="card">
+
+  <div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 10050; min-width: 300px;">
+    <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+      <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+      <div class="lh-1">{{ messageAlert }}</div>
+    </ngb-alert>
+  </div>
+
+  <div class="card-header border-bottom border-dashed">
+    <div class="d-flex align-items-center gap-2">
+      <div class="d-block">
+        <h4 class="card-title mb-0">Availability</h4>
+      </div>
+      <div class="ms-auto">
+        <a style="margin-right: 10px;" (click)="goBack()" class="btn btn-light btn-sm">
+          <i class="ti ti-arrow-left align-middle me-1 fs-18"></i>
+          Back
+        </a>
+        <a data-bs-target="#staticBackdrop"
+          (click)="openModal(addAvailability, { backdrop: 'static', size: 'lg', centered: true })"
+          class="btn btn-soft-primary btn-sm">
+          <i class="ti ti-devices-plus align-middle me-1 fs-18"></i>
+          Add
+        </a>
+      </div>
+    </div>
+    <div>
+      <br>
+      <p class="text-dark fw-semibold mb-1 fs-16">{{ location?.name | uppercase }}</p>
+      <p class="text-dark fw-medium mb-1 fs-14">{{ location?.houseNum +', '+ location?.area +', '+
+        location?.district+', '+ location?.state +(location?.state?',':'') }} {{ location?.country }}, {{
+        location?.postCode }}
+      </p>
+      <i>Define your availability at this location. You can add as many time slots as you want.<br>
+        For example 9AM->1PM then 3PM->5PM etc</i>
+    </div>
+  </div>
+  <div class="card-body">
+    <span *ngIf="availabilities?.length == 0">
+      No Data !
+    </span>
+
+    <div class="row g-3 mt-1">
+      @for (availability of availabilities; track $index) {
+      <div class="col-xl-12">
+
+        <div class="d-flex flex-wrap p-2 align-items-start rounded gap-3 border position-relative">
+          <div class="avatar avatar-lg bg-primary-subtle d-flex align-items-center justify-content-center rounded">
+            <iconify-icon icon="solar:sort-by-time-broken" class="text-primary fs-32"></iconify-icon>
+          </div>
+
+          <div class="flex-grow-1">
+            <p class="text-dark fw-semibold mb-1 fs-16">{{ convertTo12HourFormat(availability.startTime) +' to '+
+              convertTo12HourFormat(availability.endTime) }}</p>
+            <p class="text-dark fw-medium mb-1 fs-14">Accept {{ msg(availability.typeAppointment) }} (Max: {{
+              availability.maxAppointment }})</p>
+            <p class="text-dark fw-bold mb-1 fs-16">Fee: &nbsp; {{ availability.currency.symbol +' '+ availability.fee
+              }}</p>
+          </div>
+
+          <div class="ms-auto text-end position-absolute top-0 end-0 p-2">
+            <div ngbDropdown>
+              <a ngbDropdownToggle class="drop-arrow-none cursor-pointer card-drop p-0" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="ti ti-dots-vertical"></i>
+              </a>
+              <div ngbDropdownMenu class="dropdown-menu-end">
+                <a (click)="openModal(editAvailability, { backdrop: 'static', size: 'lg', centered: true }, _update(availability))"
+                  class="dropdown-item cursor-pointer">Edit</a>
+                <a (click)="openModal(deleteAvailability, { backdrop: 'static', centered: true })"
+                  class="dropdown-item cursor-pointer">Delete</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <ng-template class="modal fade" #editAvailability let-modal data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" id="bs-example-modal-lg">
+        <div class="modal-header">
+          <h5 class="modal-title" id="staticBackdropLabel">Edit Availability</h5>
+          <button type="button" class="btn-close" (click)="modal.dismiss(); this.valideTileE = false"
+            aria-label="Close"></button>
+        </div>
+
+        <form [formGroup]="availabilityFormE" (ngSubmit)="update(availability.id)">
+
+          <div class="modal-body row g-3">
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="startTime" class="form-label">Start Time</label>
+                <input type="time" class="form-control" id="startTime"
+                  [ngClass]="{ 'is-invalid': (submittedE && formValuesE['startTime'].errors) || valideTileE }"
+                  placeholder="Enter the start time" formControlName="startTime">
+              </div>
+              <div *ngIf="(submittedE && formValuesE['startTime'].errors) || valideTileE" class="invalid-feedback">
+                <span
+                  *ngIf="this.formValuesE['startTime'] && this.formValuesE['startTime'].errors && this.formValuesE['startTime'].errors['required']">Required.</span>
+                <span *ngIf="valideTileE">must be less than start time.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="endTime" class="form-label">End Time</label>
+                <input type="time" class="form-control" id="endTime"
+                  [ngClass]="{ 'is-invalid': (submittedE && formValuesE['endTime'].errors) || valideTileE }"
+                  placeholder="Enter the end time" formControlName="endTime">
+              </div>
+              <div *ngIf="(submittedE && formValuesE['endTime'].errors) || valideTileE" class="invalid-feedback">
+                <span
+                  *ngIf="this.formValuesE['endTime'] && this.formValuesE['endTime'].errors && this.formValuesE['endTime'].errors['required']">Required.</span>
+                <span *ngIf="valideTileE">must be greater than start time.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="typeAppointment" class="form-label">Type Appointment</label>
+                <select class="form-control" formControlName="typeAppointment" data-choices name="typeAppointment"
+                  id="typeAppointment">
+                  <option *ngIf="!appointmentTypes?.length" disabled>Loading...</option>
+                  <option *ngFor="let type of appointmentTypes" [value]="type.value">
+                    {{ type.label }}
+                  </option>
+                </select>
+              </div>
+              <div *ngIf="submittedE && formValuesE['typeAppointment'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['typeAppointment'].errors['required']">Select a counrty.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="maxAppointment" class="form-label">Max Appointment</label>
+                <input type="number" class="form-control" id="maxAppointment"
+                  [ngClass]="{ 'is-invalid': submittedE && formValuesE['maxAppointment'].errors }"
+                  placeholder="Enter the end time" formControlName="maxAppointment">
+              </div>
+              <div *ngIf="submittedE && formValuesE['maxAppointment'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['maxAppointment'].errors['required']">Required.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="currency" class="form-label">Currency</label>
+                <select class="form-control" formControlName="currency" data-choices name="currency" id="currency">
+                  <option *ngIf="!currencies?.length" disabled>Loading...</option>
+                  <option *ngFor="let type of currencies" [value]="type.code">
+                    {{ type.name }} ({{ type.symbol }})
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="fee" class="form-label">Fee</label>
+                <input type="number" class="form-control" id="fee"
+                  [ngClass]="{ 'is-invalid': submittedE && formValuesE['fee'].errors }" placeholder="Enter the fee"
+                  formControlName="fee">
+              </div>
+              <div *ngIf="submittedE && formValuesE['fee'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['fee'].errors['required']">Fee is Required.</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="modal-footer">
+            <a class="btn btn-light cursor-pointer" (click)="modal.dismiss(); this.valideTileE = false">Close</a>
+            @if(loading){
+            <button class="btn btn-primary" type="button" disabled>
+              <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+              Loading...
+            </button>
+            } @else {
+            <button class="btn btn-primary" (click)="update(availability.id)" type="submit">Save Changes</button>
+            }
+          </div>
+        </form>
+
+      </ng-template>
+
+      <ng-template #deleteAvailability let-modal id="deleteAvailability" class="modal fade" tabindex="-1" role="dialog"
+        aria-hidden="true">
+        <div class="modal-body p-4">
+          <div class="text-center">
+            <i style="height: 150px;" class="ti ti-alert-circle h1 text-warning"></i>
+            <h4 class="mt-2">Warning</h4>
+            <p class="mt-3">You are about to delete this Availability
+              <br>Press the DELETE button if you are sure?
+            </p>
+            <div class="row">
+              <div class="col-md-6">
+                <button type="button" class="btn btn-light" (click)="modal.dismiss(); this.valideTileE = false">
+                  Close
+                </button>
+              </div>
+              <div class="col-md-6">
+                <button (click)="delete(availability.id)" type="button" class="btn btn-warning"
+                  data-bs-dismiss="modal">Continue</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </ng-template>
+      }
+    </div>
+
+  </div>
+
+  <ng-template class="modal fade" #addAvailability let-modal data-bs-backdrop="static" data-bs-keyboard="false"
+    tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" id="bs-example-modal-lg">
+
+    <div class="modal-header">
+      <h5 class="modal-title" id="staticBackdropLabel">New Availability</h5>
+      <button type="button" class="btn-close" (click)="modal.dismiss(); this.valideTileE = false"
+        aria-label="Close"></button>
+    </div>
+
+    <form [formGroup]="availabilityForm" (ngSubmit)="save()">
+
+      <div class="modal-body row g-3">
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="startTime" class="form-label">Start Time</label>
+            <input type="time" class="form-control" id="startTime"
+              [ngClass]="{ 'is-invalid': ((submitted && formValues['startTime'].errors) || valideTile) }"
+              placeholder="Enter the start time" formControlName="startTime">
+          </div>
+          <div *ngIf="((submitted && formValues['startTime'].errors) || valideTile )" class="invalid-feedback">
+            <span
+              *ngIf="this.formValues['startTime'] && this.formValues['startTime'].errors && this.formValues['startTime'].errors['required']">Required.</span>
+            <span *ngIf="valideTile">must be less than start time.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="endTime" class="form-label">End Time</label>
+            <input type="time" class="form-control" id="endTime"
+              [ngClass]="{ 'is-invalid': ((submitted && formValues['endTime'].errors) || valideTile) }"
+              placeholder="Enter the end time" formControlName="endTime">
+          </div>
+          <div *ngIf="((submitted && formValues['endTime'].errors) || valideTile)" class="invalid-feedback">
+            <span
+              *ngIf="this.formValues['endTime'] && this.formValues['endTime'].errors && this.formValues['endTime'].errors['required']">Required.</span>
+            <span *ngIf="valideTile">must be greater than start time.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="typeAppointment" class="form-label">Type Appointment</label>
+            <select class="form-control" formControlName="typeAppointment" data-choices name="typeAppointment"
+              id="typeAppointment">
+              <option *ngIf="!appointmentTypes?.length" disabled>Loading...</option>
+              <option *ngFor="let type of appointmentTypes" [value]="type.value">
+                {{ type.label }}
+              </option>
+            </select>
+          </div>
+          <div *ngIf="submitted && formValues['typeAppointment'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['typeAppointment'].errors['required']">Select a counrty.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="maxAppointment" class="form-label">Max Appointment</label>
+            <input type="number" class="form-control" id="maxAppointment"
+              [ngClass]="{ 'is-invalid': submitted && formValues['maxAppointment'].errors }"
+              placeholder="Enter the end time" formControlName="maxAppointment">
+          </div>
+          <div *ngIf="submitted && formValues['maxAppointment'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['maxAppointment'].errors['required']">Required.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="currency" class="form-label">Currency</label>
+            <select class="form-control" formControlName="currency" data-choices name="currency" id="currency">
+              <option *ngIf="!currencies?.length" disabled>Loading...</option>
+              <option *ngFor="let type of currencies" [value]="type.code">
+                {{ type.name }} ({{ type.symbol }})
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="fee" class="form-label">Fee</label>
+            <input type="number" class="form-control" id="fee"
+              [ngClass]="{ 'is-invalid': submitted && formValues['fee'].errors }" placeholder="Enter the fee"
+              formControlName="fee">
+          </div>
+          <div *ngIf="submitted && formValues['fee'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['fee'].errors['required']">Fee is Required.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <a class="btn btn-light" (click)="modal.dismiss(); this.valideTileE = false">Close</a>
+        @if(loading){
+        <button class="btn btn-primary" type="button" disabled>
+          <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+          Loading...
+        </button>
+        } @else {
+        <button class="btn btn-primary" type="submit">Save</button>
+        }
+      </div>
+    </form>
+
+  </ng-template>
+</div>

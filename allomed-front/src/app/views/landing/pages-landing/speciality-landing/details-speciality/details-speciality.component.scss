@@ -1,0 +1,191 @@
+.treatment-section {
+  padding: 20px;
+  margin-bottom: 80px;
+}
+
+.treatment-section img {
+  object-fit: cover;
+  max-height: 480px;
+  height: 100%;
+}
+
+.text-desc h2, .doctors-section h3 {
+  font-size: 2.1rem;
+}
+
+.text-desc p {
+  line-height: 1.3;
+  font-size: 15px;
+}
+
+.doctors-section {
+  padding: 20px;
+}
+
+.doctors {
+  text-align: center;
+  padding: 0;
+  background: #f8f9fa;
+  border-radius: 20px;
+  margin: 30px 0;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  height: 220px;
+  cursor: pointer;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.doctors:hover .cover-image {
+  transform: scale(1.05);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(104, 150, 201, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icon-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-text:hover {
+  transform: scale(1.05);
+}
+
+.icon-text i {
+  font-size: 2rem;
+  color: white;
+}
+
+.icon-text p {
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 0;
+  text-align: center;
+  margin-top: -10px;
+}
+
+.doctors:hover .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.profile-btn {
+  background: #6896c9;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.profile-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+  z-index: 0;
+}
+
+.profile-btn:hover::before {
+  left: 0;
+}
+
+.profile-btn:hover {
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.1);
+  transform: scale(1.01);
+}
+
+.speciality {
+  margin-top: -10px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.prev i {
+  transition: transform 0.3s ease;
+  margin-right: 12px;
+}
+
+.next i {
+  transition: transform 0.3s ease;
+  margin-left: 12px;
+}
+
+.next.disabled, .prev.disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.prev, .next, .paginate {
+  font-size: 18px;
+  font-weight: 500;
+  color: #6896c9;
+  font-family: sans-serif, "Raleway";
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 100px auto 0;
+  max-width: 700px;
+  width: 100%;
+}
+
+.nav-links .prev:hover i {
+  transform: translateX(-10px);
+}
+
+.nav-links .next:hover i {
+  transform: translateX(10px);
+}
+
+.doctor-search-container {
+  margin-bottom: 15%;
+}

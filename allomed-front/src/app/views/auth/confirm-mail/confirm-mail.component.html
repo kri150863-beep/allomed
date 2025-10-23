@@ -1,0 +1,48 @@
+<h3 class="fw-semibold mb-2">Check Your Email Address</h3>
+
+<p class="text-muted mb-4">
+  code sent to <strong>{{ emailUser ?? 'abc@mail.com' }}</strong> to proceed </p>
+
+<p *ngIf="errorMessage.length>0" class="fs-14 text-danger">{{ errorMessage }}</p>
+<p *ngIf="successMessage.length>0" class="fs-14 text-success">{{ successMessage }}</p>
+
+<form [formGroup]="codeForm" (ngSubmit)="sendCode()" class="text-start mb-3">
+  <div class="mb-3">
+    <label class="form-label" for="code">Enter 6 Digit Code</label>
+    <input type="number" id="code" name="code" class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && formValues['code'].errors }" placeholder="CODE" formControlName="code"
+      maxlength="6">
+
+    <div *ngIf="submitted && formValues['code'].errors" class="invalid-feedback">
+      <span *ngIf="formValues['code'].errors['required']">Code is required.</span>
+      <span *ngIf="formValues['code'].errors['pattern']">Code must be exactly 6 digits.</span>
+    </div>
+  </div>
+
+  <div class="mb-3 d-grid">
+
+    @if(loading){
+    <button class="btn btn-primary" type="button" disabled>
+      <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+      Loading...
+    </button>
+    } @else {
+    <button class="btn btn-primary" type="submit">Continue</button>
+    }
+
+  </div>
+  <div class="d-flex align-items-center justify-content-center">
+
+    <p class="mb-0 text-center">
+      Didn't receive the code yet?
+      <a *ngIf="!loading_resend_code" (click)="resendCode()" style="cursor: pointer"
+        class="link-primary fw-semibold text-decoration-underline">
+        Send Again
+      </a>
+    </p>
+    <div *ngIf="loading_resend_code" class="spinner-border text-primary spinner-border-sm ms-2" role="status"></div>
+  </div>
+
+</form>
+
+<p class="text-danger fs-14 mb-4">Back To <a routerLink="/" class="fw-semibold text-dark ms-1">Home !</a></p>

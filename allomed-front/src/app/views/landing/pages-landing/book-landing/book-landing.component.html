@@ -1,0 +1,164 @@
+<div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+  <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+    <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+    <div class="lh-1">{{ messageAlert }}</div>
+  </ngb-alert>
+</div>
+
+<div class="book-app-header">
+  <h2>
+    Please select facility
+  </h2>
+  <p>
+    Appointment request for Dr. <span class="doctor-name" [routerLink]="['/profile/', doctor?.username]">{{
+      doctor?.lastName || '' + doctor?.firstName || '' }}</span>
+  </p>
+</div>
+<br>
+
+<div class="book-app-container">
+
+  <div class="consultation" *ngFor="let c of ConsultationAvailabilities" (click)="toggleConsultation(c)"
+    [ngClass]="{ 'consultation-selected': selectedConsultation === c }">
+    <span class="doctor-name">{{ c.location?.name }}</span>
+  </div>
+
+  <p *ngIf="ConsultationAvailabilities.length<1">No Location available!</p>
+</div>
+
+<div class="book-app-container-content" *ngIf="selectedConsultation">
+
+  <div class="localisation">
+    <p>
+      <span class="desc">Consultation at &nbsp;</span> <span class="title">{{ selectedConsultation.location?.name
+        }}</span>&nbsp;
+      |
+      <span class="desc">
+        {{ selectedConsultation.location?.area || '' }} {{ selectedConsultation.location?.houseNum+', ' || '' }} {{
+        selectedConsultation.location?.district+', ' ||
+        '' }} {{ selectedConsultation.location?.state+', ' || '' }} {{ selectedConsultation.location?.postCode+', ' ||
+        '' }} {{
+        selectedConsultation.location?.country || '' }}
+      </span>
+    </p>
+  </div>
+
+  <div *ngIf="selectedConsultation.days" class="days">
+    <ul class="localisation-list">
+      <li *ngFor="let day of selectedConsultation.days | orderByDay">
+        <span>{{ day[0] }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="calendar-container">
+    <div class="calendar">
+      <div class="head">
+        <button (click)="prevMonth()">Prev</button>
+        <span>{{ currentDate | date:'MMMM yyyy' }}</span>
+        <button (click)="nextMonth()">Next</button>
+      </div>
+
+      <div class="weekdays">
+        <div *ngFor="let day of ['M','T','W','T','F','S', 'S']">{{ day }}</div>
+      </div>
+
+      <div class="weeks">
+        <div class="week" *ngFor="let week of weeks">
+          <div *ngFor="let day of week" class="day"
+            [class.today]="day.date.toDateString() === (today | date:'fullDate')"
+            [class.selected]="highlightToday && selectedDate?.toDateString() === day.date.toDateString()"
+            [class.disabled]="day.disabled" (click)="selectDate(day)">
+            {{ day.date.getDate() }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider" *ngIf="selectedDate"></div>
+
+    <div class="time-slots" *ngIf="selectedDate">
+      <h3>Available time slots</h3><br><br>
+      <div class="slots-grid">
+        <button *ngFor="let slot of timeSlots" class="slot-btn" [class.selected]="slot.hour === selectedSlot?.hour"
+          [disabled]="!isSlotEnabled(slot)" (click)="selectSlot(slot)">
+          {{ slot.hour }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-links d-flex justify-content-between align-items-center col-md-12">
+    <a class="prev cursor-pointer" (click)="cancel()">
+      <i class="lni lni-arrow-left"></i> Cancel
+    </a>
+
+    <a class="next cursor-pointer" (click)="openModal(bookAppointment, { size: 'lg', centered: true })"
+      [class.disabled]="isContinueDisabled" (click)="!isContinueDisabled && continue()">
+      Continue <i class="lni lni-arrow-right"></i>
+    </a>
+  </div>
+
+</div>
+<br>
+<br>
+<ng-template #bookAppointment let-modal id="bookAppointment" tabindex="-1" role="dialog" aria-hidden="true">
+
+  <div class="appointment-form" *ngIf="appointment">
+
+    <form [formGroup]="appointmentForm" (ngSubmit)="book()">
+
+      <div class="appointment-summary form-row1">
+        <p><b>First name :</b> {{ appointment?.applicant?.firstName }}</p>
+        <p *ngIf="appointment?.applicant?.lastName"><b>Last name :</b> {{ appointment?.applicant?.lastName }}</p>
+      </div>
+      <div class="appointment-summary form-row1">
+        <p><b>Gender :</b> {{ appointment?.applicant?.gender }}</p>
+        <p><b>Phone :</b> {{ appointment?.applicant?.phone || '/' }}</p>
+      </div>
+
+      <hr />
+
+      <div class="appointment-summary">
+        <p><b>Appointment for :</b> {{ appointment?.provider?.speciality?.displayName }}</p>
+        <p><b>Appointment place :</b> {{ appointment?.location?.country }}</p>
+        <p><b>Preferred Appointment Date :</b> {{ appointment?.startTime | date:"dd MMM"}}</p>
+        <p><b>Appointment Time :</b> {{ appointment?.startTime | date:"HH:mm"}}</p>
+        <p><b>Doctor :</b> Dr. {{ appointment?.provider?.lastName || '' }} {{ appointment?.provider?.firstName }}</p>
+      </div>
+
+      <hr />
+
+      <div class="reason">
+        <span class="fs-12 fw-bold">Reason : </span>
+        <textarea [ngClass]="{ 'is-invalid': submitted && formValues['reason'].errors }" rows="5"
+          formControlName="reason" class="form-control" id="reason" placeholder="Enter the reason"></textarea>
+        <div *ngIf="submitted && formValues['reason'].errors" class="invalid-feedback">
+          <span *ngIf="formValues['reason'].errors['required']">required.</span>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="consent">
+        <label>
+          <input type="checkbox" name="consent" (change)="toggleConsent($event)" />
+          I agree to the privacy policy.
+        </label>
+      </div>
+
+      <div class="book-group">
+        <button type="submit" class="btn book-btn" [disabled]="!consentGiven">
+          Book appointment&nbsp;
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-1" style="color: white; font-size: 12px;"
+            role="status" aria-hidden="true"></span>
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</ng-template>

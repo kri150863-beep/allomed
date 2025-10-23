@@ -1,0 +1,76 @@
+<div class="treatment-section">
+  <div class="row">
+    <div class="col-md-4">
+      <img [src]="'assets/img/doctor/default-speciality'+defaultImage+'.jpg'" alt="Doctor" class="img-fluid shadow" />
+    </div>
+    <div class="col-md-7 text-desc">
+      <h2 class="color-red">{{ speciality?.displayName }} Service</h2>
+      <p>
+        {{ speciality?.description }}
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<hr class="my-5" />
+
+<div class="doctors-section">
+  <h3 class="mb-4 color-red">Our Doctors</h3>
+
+  <div class="doctor-search-container doctor" *ngIf="doctors && doctors.length > 0">
+
+    <div class="row justify-content-center">
+      <div class="doctors-grid col-md-3" *ngFor="let doctor of doctors">
+
+        <div class="doctors" (mouseenter)="showOverlay = true" (mouseleave)="showOverlay = false">
+          <img [src]="doctor.img" [alt]="doctor.username" class="cover-image">
+
+          <div class="overlay" [class.show]="showOverlay">
+            <div class="overlay-content">
+              <div class="icon-text" [routerLink]="['/profile/', doctor.username]">
+                <i class="lni lni-user"></i>
+                <p>View Profile</p>
+              </div>
+              <button class="profile-btn" [routerLink]="['/book-app/', doctor.username]">
+                Request Appointment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-desc">
+          <p class="name-doctor" [routerLink]="['/profile/', doctor.username]">
+            Dr {{ doctor.firstName || '' }} {{ doctor.lastName || '' }}
+          </p>
+          <p class="speciality">
+            {{ doctor.speciality?.displayName }} <br>
+            {{ doctor.country ? '(' : '' }}
+            <span class="red-color">{{ doctor.country || '-' }}</span>
+            {{ doctor.country ? ')' : '' }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-links d-flex justify-content-between align-items-center col-md-12 pagination">
+      <a class="prev cursor-pointer" (click)="prevPage()" [class.disabled]="page === 1">
+        <i class="lni lni-arrow-left"></i> Previous
+      </a>
+
+      <div class="paginate">
+        Page {{ page }} of {{ totalPages }}
+      </div>
+
+      <a class="next cursor-pointer" (click)="nextPage()" [class.disabled]="page === totalPages">
+        Next <i class="lni lni-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="doctor-search-container doctor" *ngIf="doctors.length<1">
+    <p>No Data</p>
+  </div>
+
+</div>

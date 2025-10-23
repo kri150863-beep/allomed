@@ -1,0 +1,236 @@
+<page-title title="Search" />
+
+<div class="row">
+  <div [ngClass]="show && location ? 'col-xl-7 col-lg-12' : 'col-xl-12 col-lg-12'">
+    <div class="card">
+
+      <div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 10500; min-width: 300px;">
+        <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+          <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+          <div class="lh-1">{{ messageAlert }}</div>
+        </ngb-alert>
+      </div>
+
+      <div class="card-body">
+        <div class="row g-12">
+          <div class="col-lg-12">
+            <p class="mb-1 fw-bold text-muted">Filter by Location</p>
+            <div class="mb-12">
+              <input [(ngModel)]="searchText" type="text" id="query" class="form-control"
+                placeholder="Filter by name, area, or district">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div *ngIf="locations?.length === 0" class="col-12">
+            No Data !
+          </div>
+
+          <div *ngFor="let location of locations | searchPerson:searchText; let i = index" class="col-xl-12">
+
+            <div class="d-flex flex-wrap p-2 align-items-start rounded gap-3 border position-relative">
+              <div class="avatar avatar-lg bg-primary-subtle d-flex align-items-center justify-content-center rounded">
+                <iconify-icon icon="solar:map-point-wave-bold-duotone" class="text-primary fs-32"></iconify-icon>
+              </div>
+
+              <div class="flex-grow-1">
+                <p class="text-dark fw-semibold mb-1 fs-16">{{ location.name | uppercase }}</p>
+                <p class="text-dark fw-medium mb-1 fs-14">{{ location.houseNum +', '+ location.area +', '+
+                  location.district+', '+ location.state +(location.state?',':'') }} {{ location.country }}, {{
+                  location.postCode }}</p>
+                <hr>
+                <p class="text-dark fw-bold mb-1 fs-14">Your availability at this location</p>
+                <br>
+                <div class="d-flex flex-wrap gap-2">
+                  @for (day of location.days | keepOrder; track day.key) {
+                  <button disabled [ngClass]="day.value ? 'btn btn-primary' : 'btn btn-outline-primary'">
+                    {{ day.key | capitalizeFirst }}
+                  </button>
+                  }
+                </div>
+              </div>
+
+              <div class="ms-auto text-end position-absolute top-0 end-0 p-2">
+                <div ngbDropdown>
+                  <a ngbDropdownToggle class="drop-arrow-none cursor-pointer card-drop p-0" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <i class="ti ti-dots-vertical"></i>
+                  </a>
+                  <div ngbDropdownMenu class="dropdown-menu-end">
+                    <a (click)="showLocation(location)" class="dropdown-item cursor-pointer">Book appointment </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="show" class="col-xl-5 col-lg-12">
+    <div class="card">
+
+
+      <div class="card-header border-0 border-bottom border-dashed">
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="d-block">
+            <h4 class="card-title mb-0">{{ location.name | uppercase }}</h4>
+          </div>
+          <div class="ms-auto">
+            <a (click)="close()" class="btn btn-light btn-sm">
+              <i class="ti ti-arrow-left align-middle me-1 fs-18"></i>
+              Close
+            </a>
+          </div>
+        </div>
+
+      </div>
+      <div class="card-body">
+        <p class="text-muted">
+          Check Availability and Book Appointment.
+        </p>
+
+        <div ngbAccordion id="accordionPanelsStayOpenExample">
+          @for (day of location?._days; track $index) {
+          <div ngbAccordionItem [collapsed]="true">
+            <h2 ngbAccordionHeader id="headingOne">
+              <button ngbAccordionButton type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                aria-expanded="true" aria-controls="collapseOne">
+                {{ day[0] | uppercase }}
+              </button>
+            </h2>
+            <div id="collapseOne" ngbAccordionCollapse aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+              <div ngbAccordionBody>
+
+                <div class="d-flex align-items-center gap-2 ">
+                  <div
+                    class="avatar avatar-lg bg-primary-subtle d-flex align-items-center justify-content-center rounded">
+                    <iconify-icon icon="solar:calendar-bold" class="text-primary fs-32"></iconify-icon>
+                  </div>
+                  <div>
+                    <p class="text-muted fw-medium mb-1 fs-15">{{ _getNextDayDate(day[0])}}</p>
+                  </div>
+                </div>
+                <hr>
+                @for (item of day[1]; track $index; let i = $index; let _last = $last) {
+
+                @if (item) {
+                <p class="text-dark fw-medium mb-1 fs-14">{{ convertTo12HourFormat(item?.startTime) +" to "+
+                  convertTo12HourFormat(item?.endTime) }}</p>
+                <p class="text-dark fw-medium mb-1 fs-14">
+                  Remaining appointments
+                  <span class="fs-14 bold badge badge-soft-success">{{ item.maxAppointment }}</span>
+                </p>
+                <button (click)="openModal(bookAppointment, { size: 'lg', centered: true }, _getNextDayDate(day[0]))"
+                  [disabled]="item.maxAppointment===0" Class="btn btn-primary">
+                  Book
+                </button>
+                @if (!_last) {
+                <hr>}
+
+                <ng-template #bookAppointment let-modal id="bookAppointment" tabindex="-1" role="dialog"
+                  aria-hidden="true">
+
+                  <form [formGroup]="appointmentForm" (ngSubmit)="book(item, currentDate)">
+                    <div class="modal-body p-4">
+                      <div class="text-center">
+                        <div class="d-flex align-items-start gap-3">
+                          <div>
+                            <div class="avatar-lg bg-primary bg-opacity-10 rounded">
+                              <iconify-icon icon="solar:user-heart-bold"
+                                class="fs-32 text-primary avatar-title"></iconify-icon>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 class="card-title mb-1 d-flex align-items-center gap-2">{{ currentDate }}
+                            </h4>
+                            <h4 class="card-title mb-1 d-flex align-items-center gap-2">
+                              {{ convertTo12HourFormat(item?.startTime) +" to "+ convertTo12HourFormat(item?.endTime) }}
+                            </h4>
+                            <br>
+                          </div>
+
+                        </div>
+
+                        <div class=" border-top border-dashed">
+                          <br>
+                          <p class="text-primary fw-medium fs-20 mb-0"><span class="fs-15 text-muted">
+                              Fee : </span>{{item.currency?.symbol}} {{item.fee}}
+                          </p>
+                        </div>
+
+                        <div class="mt-3 border-top border-dashed">
+                          <br>
+                          <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Doctor<span
+                              class="text-dark fw-semibold">{{doctor?.lastName+' '+doctor?.firstName}}</span></p>
+
+                          <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Mobile Number<span
+                              class="text-dark fw-semibold">{{doctor?.phone}}</span></p>
+                        </div>
+
+                        <div class="mt-3 border-top border-dashed">
+                          <br>
+                          <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Location<span
+                              class="text-dark fw-semibold">{{item.location?.name}}</span></p>
+
+                          <p class="text-dark mb-1 fs-14 d-flex justify-content-between">House number<span
+                              class="text-dark fw-semibold">{{item.location?.houseNum}}</span></p>
+
+                          <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Type Appointment<span
+                              class="text-dark fw-semibold">{{ formatTypeAppointment(item.typeAppointment) }}</span></p>
+                        </div>
+
+                        <div class="mt-3 border-top border-dashed" style="text-align: left !important;">
+
+                          <br>
+                          <label for="name" class="form-label">Schedule the Next Week : {{ currentDate }}</label>
+                          <div class="d-flex flex-wrap gap-2">
+                            <button [disabled]="isPrevDisabled()" (click)="getPreviousWeekDate(currentDate)" type="button"  class="btn btn-primary">
+                              Prev Date
+                            </button>
+                            <button (click)="getNextWeekDate(currentDate)" type="button" class="btn btn-primary">
+                              Next Date
+                            </button>
+                          </div>
+
+                          <br>
+                          <label for="reason" class="form-label">Reason</label>
+                          <textarea [ngClass]="{ 'is-invalid': submitted && formValues['reason'].errors }"
+                            class="form-control" id="reason" rows="6" placeholder="reason of appointment"
+                            formControlName="reason"></textarea>
+                          <div *ngIf="submitted && formValues['reason'].errors" class="invalid-feedback">
+                            <span *ngIf="formValues['reason'].errors['required']">reason is required.</span>
+                          </div>
+                        </div>
+
+                        <br>
+                        <div class="border-top border-dashed d-grid gap-2">
+                          <br>
+                          <button type="submit" class="btn btn-primary">
+                            Valid
+                          </button>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </form>
+                </ng-template>
+                }
+                }
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,58 @@
+<h3 class="fw-semibold mb-2">Create New Password</h3>
+
+<p class="text-muted mb-2">Please create your new password.</p>
+<p class="mb-4">Need password suggestion ? <a href="javascript: void(0);"
+    class="link-dark fw-semibold text-decoration-underline">Suggestion</a></p>
+
+<third-party-login />
+
+<p class="fs-13 fw-semibold">Or</p>
+<p *ngIf="errorMessage.length>0" class="fs-14 text-danger">{{ errorMessage }}</p>
+
+<form [formGroup]="passwordForm" (ngSubmit)="createNewPassword()" class="text-start mb-3">
+  <div class="mb-3">
+
+    <label class="form-label" for="password">password</label>
+    <input type="password" id="password" [ngClass]="{ 'is-invalid': submitted && formValues['password'].errors }"
+      placeholder="password" formControlName="password" name="password" class="form-control"
+      placeholder="Enter your password">
+
+    <div *ngIf="submitted && formValues['password'].errors" class="invalid-feedback">
+      <small class="text-danger" *ngIf="formValues['password'].errors?.required">Password is required.</small>
+      <small class="text-danger" *ngIf="formValues['password'].errors?.minlength">Password must be at least 6 characters
+        long.</small>
+      <small class="text-danger" *ngIf="formValues['password'].errors?.pattern">Password must contain an uppercase
+        letter, a lowercase letter, a number, and a special character.</small>
+    </div>
+  </div>
+
+  <div class="mb-3">
+
+    <label class="form-label" for="confirmPassword">Reenter New Password</label>
+    <input type="password" id="confirmPassword"
+      [ngClass]="{ 'is-invalid': submitted && formValues['confirmPassword'].errors }" placeholder="confirmPassword"
+      formControlName="confirmPassword" name="confirmPassword" class="form-control" placeholder="Reenter Password">
+
+    <div *ngIf="submitted && formValues['confirmPassword'].errors" class="invalid-feedback">
+      <small class="text-danger" *ngIf="formValues['confirmPassword'].errors?.required">confirmPassword is
+        required.</small>
+      <small *ngIf="passwordForm.errors?.passwordMismatch" class="text-danger">
+        Passwords do not match!
+      </small>
+    </div>
+  </div>
+
+  <div class="mb-2 d-grid">
+    @if(loading){
+    <button class="btn btn-primary" type="button" disabled>
+      <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+      Loading...
+    </button>
+    } @else {
+    <button class="btn btn-primary" type="submit">Create New Password</button>
+    }
+  </div>
+
+</form>
+
+<p class="text-danger fs-14 mb-4">Back To <a routerLink="/auth/login" class="fw-semibold text-dark ms-1">Login !</a></p>

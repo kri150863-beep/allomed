@@ -1,0 +1,234 @@
+<page-title subtitle="Appointment" title="Consultation" />
+
+<div class="row">
+  <div *ngIf="!consultation  || !consultation.id" class="ml-1 col-12">
+    No consultation found for this appointment ! <br>
+    <a *ngIf="role==='DOCTOR'" class="cursor-pointer" (click)="goToNewConsultation()">create consultation </a>
+  </div>
+  <div class="col-12" *ngIf="consultation && consultation.id">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-start justify-content-between mb-4">
+          <div class="text-end">
+            <img [src]="imageUrl ?? 'assets/images/users/doctors/dr-one.jpg'" alt="qr-code-image" height="100"
+              width="100">
+          </div>
+          <div class="text-end">
+            <span class="badge bg-{{ _statusPayment(consultation.paymentStatus) }}-subtle
+              text-{{ _statusPayment(consultation.paymentStatus) }} px-1 fs-12 mb-3">{{
+              consultation.paymentStatus }}</span>
+            <h3 class="m-0 fw-bolder fs-20">Fee: {{ consultation.appointment?.currency +' '+
+              consultation.appointment?.fee }}</h3>
+          </div>
+        </div>
+
+        <div class="row">
+
+          <div class="col-lg-4">
+            <div class="mb-4">
+              <h6 class="fs-14 mb-2">
+                Name :
+                <span class="fw-bold pb-1 text-uppercase">
+                  {{ consultation.appointment?.applicant.lastName }}
+                  {{ consultation.appointment?.applicant.firstName }}
+                </span>
+              </h6>
+              <h6 class="fs-14 mb-2 lh-base">
+                Date of Birth :
+                <span class="text-muted">
+                  {{ consultation.appointment?.applicant.birthdate }}
+                </span>
+              </h6>
+              <h6 class="fs-14 mb-2 lh-base">
+                Phone :
+                <span class="text-muted">
+                  {{ consultation.appointment?.applicant.phone }}
+                </span>
+              </h6>
+              <h6 class="fs-14 mb-2 lh-base">
+                Gender :
+                <span class="text-muted">
+                  {{ consultation.appointment?.applicant.gender }}
+                </span>
+              </h6>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="mb-4">
+              <h6 class="fs-14 mb-2 lh-base">
+                Email :
+                <span class="text-muted">
+                  {{ consultation.appointment?.applicant.email }}
+                </span>
+              </h6>
+              <h6 class="fs-14 mb-2">
+                address :
+                <span class="text-muted">
+                  {{ consultation.appointment?.applicant.address }}
+                  {{ consultation.appointment?.applicant.area }}
+                  {{ consultation.appointment?.applicant.city }}
+                </span>
+              </h6>
+              <h6 class="fs-14 mb-2 lh-base">
+                Type Appointment :
+                <span class="text-muted">
+                  {{ _formatTypeAppointment(consultation.appointment?.typeAppointment) }}
+                </span>
+              </h6>
+              <h6 class="fs-14 mb-2 lh-base">
+                Reason :
+                <span class="text-muted">
+                  <i>
+                    {{ _formatTypeAppointment(consultation.appointment?.reasonApplication) }}
+                  </i>
+                </span>
+              </h6>
+            </div>
+          </div>
+
+          <div class="col-lg-4 text-end">
+            <img src="assets/images/png/qr-code.png" alt="qr-code-image" height="100">
+          </div>
+        </div>
+      </div>
+
+      <div class="p-2 text-center bg-light bg-opacity-30">
+        PRESCRIPTION
+      </div>
+
+      <div class="ml-1 row">
+        <div class="card-body col-lg-4">
+          <h6 class="fs-14">
+            Consultation Date :
+            <span class="text-muted">
+              {{ consultation.consultationDate | date: 'dd MMM yyyy' }}
+            </span>
+          </h6>
+          <h6 class="fs-14">
+            Next Appointment Date :
+            <span class="text-muted">
+              {{ !consultation.nextAppointmentDate ? '/' : consultation.nextAppointmentDate | date: 'dd MMM yyyy' }}
+            </span>
+          </h6>
+        </div>
+      </div>
+
+      <div class="ml-1 row">
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Medical History : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.medicalHistory ?? 'No history !' }}
+            </i>
+          </span>
+        </div>
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Symptoms : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.symptoms ?? 'No symptoms !' }}
+            </i>
+          </span>
+        </div>
+      </div>
+
+      <div class="ml-1 row">
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Ongoing Treatments : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.ongoingTreatments ?? 'No treatments !' }}
+            </i>
+          </span>
+        </div>
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Performed Examinations : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.performedExaminations }}
+            </i>
+          </span>
+        </div>
+      </div>
+
+      <div class="ml-1 row">
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Diagnosis : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.diagnosis ?? 'No diagnosis !' }}
+            </i>
+          </span>
+        </div>
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Medical Prescription : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.medicalPrescription ?? 'No prescription !' }}
+            </i>
+          </span>
+        </div>
+      </div>
+
+      <div class="ml-1 row">
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Recommendations : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.recommendations ?? 'No recommendations !' }}
+            </i>
+          </span>
+        </div>
+        <div class="card-body col-lg-6">
+          <p class="mb-0">
+            <span class="fs-12 fw-bold text-uppercase">Consultation Summary : </span>
+          </p>
+          <span class="fs-12">
+            <i>
+              {{ consultation.consultationSummary ?? 'No summary !' }}
+            </i>
+          </span>
+        </div>
+      </div>
+
+      <br>
+      <div class="p-2 text-center bg-light bg-opacity-30">
+        FILES ATTACHED
+      </div>
+
+      <div class="row">
+        <div *ngIf="consultation.documents?.length === 0" class="ml-1 card-body col-lg-12 d-flex">
+          No files attached !
+        </div>
+        <div *ngFor="let doc of consultation.documents" class="ml-1 card-body col-lg-3 d-flex align-items-center gap-2">
+          <div
+            class="flex-shrink-0 avatar-md bg-info-subtle d-inline-flex align-items-center justify-content-center rounded-2">
+            <i class="ti {{ getFileIcone(doc.type) }} fs-22 text-info"></i>
+          </div>
+          <div (click)="this.downloadFile(doc.path)" class="cursor-pointer">
+            <span class="fw-semibold">
+              <a class="text-reset">{{ doc.name }}</a>
+            </span>
+            <p class="mb-0 fs-12">{{ doc.type }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

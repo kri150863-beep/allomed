@@ -1,0 +1,122 @@
+<page-title title="File Manager" subtitle="Apps" />
+<div class="card">
+  <div class="d-flex">
+    <div class="d-sm-none d-xl-block">
+
+      <div class="d-flex flex-column" style="width: max-content; position: relative;">
+        <div class="py-2 px-3 flex-shrink-0 d-flex align-items-center gap-2 ">
+
+          <button (click)="close()" type="button" class="btn btn-sm btn-icon btn-soft-danger ms-auto d-xl-none"
+            data-bs-dismiss="offcanvas" data-bs-target="#fileManagerSidebar" aria-label="Close">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+
+        <div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 10500; min-width: 300px;">
+          <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+            <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+            <div class="lh-1">{{ messageAlert }}</div>
+          </ngb-alert>
+        </div>
+
+        <div class="p-3">
+          <div class="d-flex flex-column">
+
+            <div ngbDropdown class="flex-shrink-0 text-muted">
+              <a ngbDropdownToggle type="button" *ngIf="isCurrentRoute"
+                class="btn fw-medium drop-arrow-none dropdown-toggle w-100 mb-3 py-2 custom-button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                New <i class="ti ti-plus ms-1"></i>
+              </a>
+
+              <div ngbDropdownMenu class="dropdown-menu-end">
+                <a class="cursor-pointer" (click)="openModal(newFolder, { centered: true })"
+                  data-bs-target="#new-folder" data-bs-toggle="modal" ngbDropdownItem><i
+                    class="ti ti-folder-plus me-1"></i> New Folder</a>
+
+                <ng-template #newFolder let-modal id="signup-modal" class="modal fade" tabindex="-1" role="dialog"
+                  aria-hidden="true">
+                  <div class="modal-body">
+
+                    <form class="ps-3 pe-3" (ngSubmit)="createFolder()">
+                      <p class="fs-20 text-dark mb-3">New Folder</p>
+                      <br />
+                      <div class="mb-3 fs-16">
+                        <input class="form-control" type="text" id="folderName" name="folderName"
+                          [(ngModel)]="folderName" required placeholder="Enter a name for the folder" />
+                      </div>
+                      <br />
+                      <div class="mb-3 d-flex justify-content-end align-items-end">
+                        <button class="btn btn-ghost-danger rounded-pill me-2" (click)="modal.dismiss()"
+                          type="button">Cancel</button>
+                        <button class="btn btn-ghost-primary rounded-pill" type="submit">Create</button>
+                      </div>
+                    </form>
+                  </div>
+                </ng-template>
+
+                <a class="cursor-pointer" ngbDropdownItem (click)="fileInput.click()"><i class="ti ti-file me-1"></i>
+                  New File
+                </a>
+
+                <input type="file" multiple style="display: none" #fileInput (change)="onFileSelected($event)" />
+              </div>
+            </div>
+
+            <div class="file-menu">
+              <a class="cursor-pointer list-group-item" [routerLink]="['my-files']" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+                <i class="ti ti-home fs-18 align-middle me-2"></i>My Files
+              </a>
+
+              <!-- <a class="cursor-pointer list-group-item" [routerLink]="['share']" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+                <i class="ti ti-share-3 fs-18 align-middle me-2"></i>Share with me
+              </a>
+
+              <a class="cursor-pointer list-group-item" [routerLink]="['recent']" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"><i
+                  class="ti ti-clock fs-18 align-middle me-2"></i>Recent</a> -->
+
+              <a class="cursor-pointer list-group-item" [routerLink]="['starred']" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"><i
+                  class="ti ti-star fs-18 align-middle me-2"></i>Starred</a>
+              <hr>
+
+              <a class="cursor-pointer list-group-item" [routerLink]="['deleted']" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"><i
+                  class="ti ti-trash fs-18 align-middle me-2"></i>Deleted Files</a>
+
+              <hr>
+              <span class=""><i class="ti ti-brand-onedrive fs-18 align-middle me-2"></i>Storage used</span>
+              <ngb-progressbar [striped]="true" [animated]="true" class="progress-sm" [type]="file.variant"
+                [value]="file.progress" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <ng-template #sidebar let-offcanvas class="offcanvas-xl offcanvas-start file-manager" tabindex="-1"
+      id="fileManagerSidebar" aria-labelledby="fileManagerSidebarLabel">
+      <side-panel />
+    </ng-template>
+
+    <div class="w-100 border-start">
+      <div class="p-3">
+        <div class="d-flex align-items-center gap-1 mb-3">
+          <div class="flex-shrink-0 d-xl-none d-inline-flex">
+            <button (click)="openSidebar(sidebar)" class="btn btn-sm btn-icon btn-soft-primary align-items-center p-0"
+              type="button" data-bs-toggle="offcanvas" data-bs-target="#fileManagerSidebar"
+              aria-controls="fileManagerSidebar">
+              <i class="ti ti-menu-2 fs-20"></i>
+            </button>
+          </div>
+        </div>
+
+        <router-outlet #childOutlet="outlet"></router-outlet>
+
+      </div>
+    </div>
+  </div>

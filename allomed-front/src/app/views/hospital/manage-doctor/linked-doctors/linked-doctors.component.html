@@ -1,0 +1,152 @@
+<page-title title="Doctors" subtitle="hosptital" />
+
+<div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+  <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+    <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+    <div class="lh-1">{{ messageAlert }}</div>
+  </ngb-alert>
+</div>
+
+
+<div class="row">
+
+  <div class="card">
+    <div [ngClass]="doctor ? 'col-xl-8 col-lg-12' : 'col-xl-12 col-lg-12'">
+
+      <div class="card-header d-flex align-items-center justify-content-between border-bottom border-light">
+        <h4 class="header-title mb-0">List</h4>
+        <div class="d-flex ms-auto align-items-center">
+        </div>
+
+        <div class="w-50 mb-0 mx-auto search-input-container">
+          <input type="text" class="search-input" [(ngModel)]="searchText"
+            placeholder="Search by name, gender or email ...">
+          <i class="ti ti-search fs-22"></i>
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+
+          <table class="table table-hover text-nowrap mb-0">
+            <thead class="bg-light-subtle">
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Address</th>
+                <th>Gender</th>
+                <th>Country</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="doctorsLinked?.length === 0">
+                <td colspan="9" class="text-center">
+                  No data!
+                </td>
+              </tr>
+
+              <tr *ngFor="let item of doctorsLinked | searchSecretary:searchText | sortById:'desc'">
+                <td>{{ (item.doctor?.lastName || '') +' '+item.doctor?.firstName }}</td>
+                <td>{{item.doctor?.email}}</td>
+                <td>{{item.doctor?.phone || '/' }}</td>
+                <td>{{ item.doctor?.address || '/' }}</td>
+                <td> {{ item.doctor?.gender | uppercase }} </td>
+                <td> {{ item.doctor?.country || '/' }} </td>
+                <td>{{ item.doctor?.city || '/' }}</td>
+                <td>
+                  <span *ngIf="item.status==='PENDING'" class="badge bg-warning fs-11 p-1">PENDING</span>
+                  <span *ngIf="item.status==='ACCEPTED'" class="badge bg-success fs-11 p-1">ACCEPTED</span>
+                  <span *ngIf="item.status==='REJECTED'" class="badge bg-danger fs-11 p-1">REJECTED</span>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <a (click)="show(item.doctor)" class="btn btn-soft-primary btn-icon btn-sm rounded-circle"
+                      placement="top" ngbTooltip="more details">
+                      <i class="ti ti-eye"></i>
+                    </a>
+
+                    <div ngbDropdown class="cursor-pointer flex-shrink-0 text-muted">
+                      <a ngbDropdownToggle class="drop-arrow-none fs-20 link-reset" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <i class="ti ti-dots-vertical"></i>
+                      </a>
+                      <div ngbDropdownMenu class="dropdown-menu-end">
+                        <a ngbDropdownItem (click)="LinkDoctor(item.id, 'ACCEPTED')">
+                          <i class="ti ti-link-plus me-1"></i>Accept
+                        </a>
+                        <a ngbDropdownItem (click)="LinkDoctor(item.id, 'REJECTED')">
+                          <i class="ti ti-x me-1"></i>Reject
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div *ngIf="doctorsLinked.length > 0 && totalPages > 1">
+            <br>
+            <ngb-pagination class="d-flex justify-content-end" [collectionSize]="collectionSize" [(page)]="page"
+              [pageSize]="pageSize" [maxSize]="2" [rotate]="true" [ellipses]="true" (pageChange)="getActivedoctors()">
+              <ng-template ngbPaginationPrevious>Previous</ng-template>
+              <ng-template ngbPaginationNext>Next</ng-template>
+            </ngb-pagination>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="doctor" class="card col-xl-4 col-lg-12">
+
+    <div class="card-body text-center">
+      <div class="row justify-content-between mb-3">
+        <div class="col-lg-4 col-4">
+          <div class="d-flex align-items-center fs-16 gap-1">
+            <span class="fw-medium">{{stars}} </span>
+            <span class="ti ti-star-filled text-warning"></span>
+          </div>
+        </div>
+        <div class="col-lg-4 col-4">
+          <img [src]="doctor.img" alt="" class="avatar-xl rounded">
+        </div>
+        <div class="col-lg-4 col-4 text-end">
+          <div class="d-flex align-items-center justify-content-end fs-16 gap-1">
+            <span class="fw-medium">close</span>
+            <span style="cursor: pointer;" class="ti ti-square-rounded-minus text-primary" (click)="hide()"></span>
+          </div>
+        </div>
+      </div>
+      <h4>{{doctor.firstName}}</h4>
+      <p class="mb-0 text-muted">{{doctor.role.name +' : '+ doctor.speciality.displayName}}</p>
+      <div class="mt-3 d-flex gap-2 justify-content-center">
+        <a href="javascript: void(0);"
+          class="btn btn-soft-danger d-inline-flex align-items-center justify-content-center rounded avatar-md "><iconify-icon
+            icon="solar:chat-round-call-bold-duotone" class="fs-22"></iconify-icon></a>
+        <a href="javascript: void(0);"
+          class="btn btn-soft-primary d-inline-flex align-items-center justify-content-center rounded avatar-md "><iconify-icon
+            icon="solar:outgoing-call-rounded-bold-duotone" class="fs-22"></iconify-icon></a>
+        <a href="javascript: void(0);"
+          class="btn btn-soft-success d-inline-flex align-items-center justify-content-center rounded avatar-md "><iconify-icon
+            icon="solar:videocamera-bold-duotone" class="fs-22"></iconify-icon></a>
+      </div>
+      <div class="text-start mt-3">
+        <p class="mb-1 fw-medium fs-14  d-flex align-items-center">Location : <span class="fs-13 ms-auto fw-normal">{{
+            concatenateWords(doctor.address, doctor.area, doctor.city) | truncateWords:15 }}</span></p>
+        <p class="mb-0 fw-medium fs-14  d-flex align-items-center">Email Address : <a href="javascript: void(0);"
+            class="fs-13 ms-auto fw-normal">{{doctor.email}}</a></p>
+      </div>
+    </div>
+    <div class="card-footer border-top border-dashed gap-1 hstack">
+      <a [routerLink]="['/hospital/doctor-details/', doctor.id]" routerLinkActive="router-link-active"
+        class="btn btn-outline-primary w-100">Show All Details</a>
+    </div>
+  </div>
+
+</div>

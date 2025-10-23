@@ -1,0 +1,165 @@
+<div [class]="getRowClasses()">
+
+  <div class="col">
+    <div class="card">
+      <div class="card-body">
+        <a href="javascript: void(0);" class="text-muted float-end mt-n1 fs-18"><i class="ti ti-external-link"></i></a>
+        <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Appointments</h5>
+        <div class="d-flex align-items-center gap-2 my-3">
+          <div class="avatar-md flex-shrink-0">
+            <span class="avatar-title bg-primary-subtle text-primary rounded fs-22">
+              <i class="ti ti-calendar-week"></i>
+            </span>
+          </div>
+          <h3 class="mb-0 fw-bold">{{ _formatnumber(appointments?.app_today || 0) }}
+            <span class="badge text-bg-success fw-medium ms-2 fs-12">Today</span>
+          </h3>
+        </div>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">New Appointments</span>
+          <span class="float-end"><b>{{ _formatnumber(appointments?.app_new || 0) }}</b></span>
+        </p>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">Total Appointments</span>
+          <span class="float-end"><b>{{ _formatnumber(appointments?.app_total || 0) }}</b></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="role !== 'PATIENT'" class="col">
+    <div class="card">
+      <div class="card-body">
+        <a href="javascript: void(0);" class="text-muted float-end mt-n1 fs-18"><i class="ti ti-external-link"></i></a>
+        <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Total Patients</h5>
+        <div class="d-flex align-items-center gap-2 my-3">
+          <div class="avatar-md flex-shrink-0">
+            <span class="avatar-title bg-primary-subtle text-primary rounded fs-22">
+              <i class="ti ti-users"></i>
+            </span>
+          </div>
+          <h3 class="mb-0 fw-bold">{{ _formatnumber(totalPatients?.total_patients || 0) }}
+          </h3>
+        </div>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">New Patients</span>
+          <span class="float-end"><b>{{ _formatnumber(totalPatients?.new_patients || 0) }}</b></span>
+        </p>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">Old Patients</span>
+          <span class="float-end"><b>{{ _formatnumber(totalPatients?.old_patients || 0) }}</b></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="role !== 'DOCTOR' && role !== 'PATIENT'" class="col">
+    <div class="card">
+      <div class="card-body">
+        <a href="javascript: void(0);" class="text-muted float-end mt-n1 fs-18"><i class="ti ti-external-link"></i></a>
+        <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Overall Rooms</h5>
+        <div class="d-flex align-items-center gap-2 my-3">
+          <div class="avatar-md flex-shrink-0">
+            <span class="avatar-title bg-primary-subtle text-primary rounded fs-22">
+              <i class="ti ti-hospital-circle"></i>
+            </span>
+          </div>
+          <h3 class="mb-0 fw-bold">15
+            <span class="badge text-bg-success fw-medium ms-2 fs-12">14 Rooms available</span>
+          </h3>
+        </div>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">General Rooms</span>
+          <span class="float-end"><b>120</b></span>
+        </p>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">Private Rooms</span>
+          <span class="float-end"><b>12</b></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="role !== 'PATIENT'" class="col">
+    <div class="card">
+      <div class="card-body">
+        <a href="javascript: void(0);" class="text-muted float-end mt-n1 fs-18"><i class="ti ti-external-link"></i></a>
+        <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Doctors on Duty</h5>
+        <div class="d-flex align-items-center gap-2 my-3">
+          <div class="avatar-md flex-shrink-0">
+            <span class="avatar-title bg-primary-subtle text-primary rounded fs-22">
+              <i class="ti ti-stethoscope"></i>
+            </span>
+          </div>
+          <h3 class="mb-0 fw-bold">87
+          </h3>
+        </div>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">Available Doctors</span>
+          <span class="float-end"><b>80</b></span>
+        </p>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">On Leave</span>
+          <span class="float-end"><b>07</b></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card">
+      <div class="card-body">
+        <a href="javascript: void(0);" class="text-muted float-end mt-n1 fs-18"><i class="ti ti-external-link"></i></a>
+        <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Treatments</h5>
+        <div class="d-flex align-items-center gap-2 my-3">
+          <div class="avatar-md flex-shrink-0">
+            <span class="avatar-title bg-primary-subtle text-primary rounded fs-22">
+              <i class="ti ti-health-recognition"></i>
+            </span>
+          </div>
+          <h3 class="mb-0 fw-bold">99.87K
+          </h3>
+        </div>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">Operations</span>
+          <span class="float-end"><b>20K</b></span>
+        </p>
+        <p class="mb-1">
+          <span class="text-primary me-1">
+            <i class="ti ti-point-filled"></i>
+          </span>
+          <span class="text-nowrap text-muted">General</span>
+          <span class="float-end"><b>71</b></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>

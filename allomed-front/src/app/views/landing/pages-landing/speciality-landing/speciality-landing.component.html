@@ -1,0 +1,32 @@
+<div class="doctor-search-container">
+  <div class="search-header">
+    <h2 class="red-color">Explore Specialities</h2>
+    <p>Find the right medical speciality to meet your healthcare needs</p>
+  </div>
+
+  <div class="search-box">
+    <div class="search-input-group">
+      <i class="lni lni-search-alt search-icon"></i>
+      <input type="text" class="search-input" placeholder="Name of Specialty, or Keyword" [(ngModel)]="searchText">
+    </div>
+
+    <div class="alphabet">
+      <span *ngFor="let alf of alphabet" id="{{ alf }}" (click)="setStart(alf)" [class.active]="start === alf">{{ alf
+        }}</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="about-feat-content" *ngIf="specialities">
+  <div routerLink="/speciality/{{ spe.name | lowercase  | underscoreToDash}}" *ngFor="let spe of specialities | specilitySearch:searchText |
+    alphabetical:'displayName' | alphabeticalStart: start" class="about-feat cursor-pointer" id="spe-{{ spe.id }}"
+    (mousemove)="handleMouseMove($event, spe)" (mouseleave)="handleMouseLeave(spe)">
+    <i class="ti {{ spe.icon ?? 'ti-stethoscope' }} about-icon"></i>
+    <p></p>
+    <span class="title">{{ spe.displayName }}</span><br>
+    <span class="desc">{{ spe.description }}</span>
+    <div class="hover-bg" [ngClass]="spe.hoverClass"></div>
+  </div>
+</div>
+<br>

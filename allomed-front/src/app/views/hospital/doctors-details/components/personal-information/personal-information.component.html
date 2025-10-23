@@ -1,0 +1,105 @@
+<div class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-xl-6 col-lg-12">
+        <div>
+          <h4 class="card-title">Personal Information :</h4>
+          <div class="table-responsive mt-3 border border-dashed rounded px-2 py-1">
+            <table class="table table-borderless m-0">
+              <tbody>
+                <tr>
+                  <td>
+                    <p class="mb-0"> Complete Name : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">{{ user?.firstName +' '+ (user?.lastName || '') }}</td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="mb-0"> Gender : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">{{ user?.gender }}</td>
+                </tr>
+                <tr *ngIf="isRouteValid">
+                  <td>
+                    <p class="mb-0"> Birthdate : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14"> {{ user?.birthdate | date:'dd MMM yyyy' }} </td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="mb-0">Email Address : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">{{ user?.email }}</td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="mb-0"> Position : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">{{ role | capitalizeFirst }}</td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="d-flex mb-0 align-items-center gap-1">Web Site : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14"><a href="javascript: void(0);">www.allomed.com</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-6 col-lg-12">
+        <div>
+          <h4 class="card-title">Abilities :</h4>
+          <div class="table-responsive mt-3 border border-dashed rounded px-2 py-1">
+            <table class="table table-borderless m-0">
+              <tbody>
+                <tr *ngIf="isRouteValid">
+                  <td>
+                    <p class="mb-0"> Anabled </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">
+                    <span *ngIf="user?.enabled" class="badge bg-success px-2 py-1 fs-12">Active</span>
+                    <span *ngIf="!user?.enabled" class="badge bg-danger px-2 py-1 fs-12">Inactive</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="mb-0"> Position : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">{{ role | capitalizeFirst }}</td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="mb-0"> Mobile Number : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14"> {{ user?.phone ? user?.phone : '/' }} </td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="mb-0">Location : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14"> {{ user?.address + ', ' + user?.country }} </td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="mb-0">post code : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">{{ user?.postcode ? user?.postcode : '/' }}</td>
+                </tr>
+                <tr>
+                  <td>
+                    <p class="d-flex mb-0 align-items-center gap-1">Country : </p>
+                  </td>
+                  <td class="px-2 text-dark fw-medium fs-14">{{ user?.country }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

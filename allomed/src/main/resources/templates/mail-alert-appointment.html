@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Appointment Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        h1 {
+            color: #6896c9;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .summary {
+            margin: 25px 0;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .summary-header {
+            background: #6896c9;
+            color: #fff;
+            font-weight: bold;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .summary-body {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .summary-body p {
+            margin: 6px 0;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #6896c9;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .logo {
+            max-width: 160px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="cid:allomedLogo" alt="allomed Logo" class="logo">
+
+        <h1>Appointment Request Received</h1>
+        <p><span th:text="${head}"></span></p>
+        <p>Please review the request and confirm or update the schedule.</p>
+
+        <!-- Appointment summary card -->
+        <div class="summary">
+            <div class="summary-header">Appointment Summary</div>
+            <div class="summary-body">
+                <p><span class="highlight">Patient:</span> <span th:text="${patientFirstName}"></span> <span
+                        th:text="${patientLastName}"></span>
+                </p>
+                <p><span class="highlight">Date & Time:</span> <span th:text="${startTime}"></span></p>
+                <p><span class="highlight">Fee:</span> <span th:text="${fee}"></span> <span
+                        th:text="${currency}"></span></p>
+            </div>
+        </div>
+
+        <!-- Status link button -->
+        <a class="button" th:href="${bookingStatusLink}">Check Appointment Status</a>
+
+        <div class="footer">
+            <p>Thank you,<br>
+                Your Appointment Management System.</p>
+        </div>
+    </div>
+</body>
+
+</html>

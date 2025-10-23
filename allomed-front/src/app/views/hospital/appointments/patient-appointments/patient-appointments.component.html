@@ -1,0 +1,232 @@
+<div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+  <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+    <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+    <div class="lh-1">{{ messageAlert }}</div>
+  </ngb-alert>
+</div>
+
+<div class="row">
+
+  <div [ngClass]="appointments.length !== 0 && _appoint ? 'col-xl-8 col-lg-12' : 'col-xl-12 col-lg-12'">
+    <div class="card">
+      <div class="card-header d-flex align-items-center justify-content-between border-bottom border-light">
+        <h4 class="header-title mb-0" [routerLink]="!isOnAppointmentPage() ? '/hospital/appointments' : null"
+          [style.cursor]="!isOnAppointmentPage() ? 'pointer' : 'default'">
+          List
+        </h4>
+        <div class="d-flex ms-auto align-items-center">
+          <input class="form-control form-control-sm me-2" [(ngModel)]="searchText" type="search"
+            placeholder="Search by name..." aria-label="Search">
+          <select class="form-select form-select-sm me-2" [(ngModel)]="appFilter">
+            <option selected value="">Filter by type</option>
+            <option *ngFor="let type of appointmentTypes" [value]="type.value">
+              {{ type.label }}
+            </option>
+          </select>
+          <select class="form-select form-select-sm" [(ngModel)]="appStatus">
+            <option selected value="">Filter by status</option>
+            <option *ngFor="let type of appointmentStatus" [value]="type.value">
+              {{ type.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover text-nowrap mb-0">
+            <thead class="bg-light-subtle">
+              <tr>
+                <th>Doctor Name</th>
+                <th>Reason</th>
+                <th>Date</th>
+                <th>Appointment Time</th>
+                <th>Mobile No</th>
+                <th>Type Appointment</th>
+                <th>Fee</th>
+                <th>Status</th>
+                <th *ngIf="isOnAppointmentPage()">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="appointments.length === 0">
+                <td colspan="9" class="text-center">
+                  No data!
+                </td>
+              </tr>
+              @for (item of appointments | appointmentFilte: appFilter | appointmentFilte: appStatus | filterByName:
+              searchText; track $index) {
+              <tr>
+                <td><img [src]="item.provider?.img" alt="" class="avatar-sm rounded-circle me-2">{{
+                  item.provider?.lastName +' '+item.provider?.firstName }}</td>
+                <td>{{ item.reasonApplication ? item.reasonApplication : '/' }}</td>
+                <td>{{item.startTime | date:"d MMMM y"}}</td>
+                <td>{{item.startTime |date:"HH:mm" }}</td>
+                <td>{{item.provider?.phone }} </td>
+                <td> {{ formatTypeAppointment(item.typeAppointment) }} </td>
+                <td> {{ item.currency +' '+ item.fee }} </td>
+                <td>
+                  <span *ngIf="item.statusAppointment==='PENDING'" class="badge bg-warning fs-11 p-1">{{
+                    item.statusAppointment }}</span>
+                  <span *ngIf="item.statusAppointment==='ACCEPTED'" class="badge bg-success fs-11 p-1">{{
+                    item.statusAppointment }}</span>
+                  <span *ngIf="item.statusAppointment==='REJECTED'" class="badge bg-danger fs-11 p-1">{{
+                    item.statusAppointment }}</span>
+                  <span *ngIf="item.statusAppointment==='CANCELED'" class="badge bg-danger fs-11 p-1">{{
+                    item.statusAppointment }}</span>
+                  <span *ngIf="item.statusAppointment==='PROGRESS'" style="background-color: #c9b1ff;"
+                    class="badge fs-11 p-1">{{ item.statusAppointment }}</span>
+                  <span *ngIf="item.statusAppointment==='COMPLETED'" class="badge bg-info fs-11 p-1">{{
+                    item.statusAppointment }}</span>
+                </td>
+                <td *ngIf="isOnAppointmentPage()">
+                  <div class="hstack gap-1">
+                    <a [routerLink]="['consultation/', item.id]" *ngIf="item.statusAppointment!=='CANCELED'"
+                      class="btn btn-soft-primary btn-icon btn-sm rounded-circle" placement="top"
+                      ngbTooltip="go to consultation"> <i class="ti ti-file-pencil"></i></a>
+
+                    @if (!_appointVisibility[item.id]) {
+                    <a (click)="show(item)" class="btn btn-soft-primary btn-icon btn-sm rounded-circle" placement="top"
+                      ngbTooltip="more details"> <i class="ti ti-eye"></i></a>
+                    } @else {
+                    <a (click)="hide(item)" class="btn btn-soft-primary btn-icon btn-sm rounded-circle"> <i
+                        class="ti ti-eye-off" placement="top" ngbTooltip="hide details"></i></a>
+                    }
+
+                    <a *ngIf="item.statusAppointment === 'PENDING'"
+                      (click)="openModal(cancelApp, { backdrop: 'static', centered: true }, 'CANCELED')"
+                      ngbTooltip="Cancel this appointment" placement="top"
+                      class="btn btn-soft-danger btn-icon btn-sm rounded-circle"> <i class="ti ti-x"></i>
+                    </a>
+
+                  </div>
+                </td>
+              </tr>
+
+              <ng-template #cancelApp let-modal id="cancelApp" class="modal fade" tabindex="-1" role="dialog"
+                aria-hidden="true">
+                <div class="modal-body p-4">
+                  <div class="text-center">
+                    <i style="height: 150px;" class="ti ti-alert-circle h1 text-warning"></i>
+                    <h4 class="mt-2">Warning</h4>
+                    <p class="mt-3">You are about to <strong>CANCEL</strong> this appoitment
+                      <br>Press the CONTINUE button if you are sure?
+                    </p>
+
+                    <div class="mt-3 border-top border-dashed" style="text-align: left !important;">
+                      <br>
+                      <label for="reason" class="form-label">reason</label>
+                      <textarea [(ngModel)]="reason" class="form-control" id="reason" rows="5"
+                        placeholder="any descrition"></textarea>
+                      <br>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <button type="button" class="btn btn-light" (click)="modal.dismiss(); this.valideTileE = false">
+                          Close
+                        </button>
+                      </div>
+                      <div class="col-md-6">
+                        <button (click)="setStatus(item)" type="button" class="btn btn-warning"
+                          data-bs-dismiss="modal">Continuer</button>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </ng-template>
+              }
+            </tbody>
+          </table>
+
+          <div *ngIf="appointments.length > 0 && totalPages > 1">
+            <br>
+            <ngb-pagination class="d-flex justify-content-end" [collectionSize]="collectionSize" [(page)]="page"
+              [pageSize]="pageSize" [maxSize]="2" [rotate]="true" [ellipses]="true" (pageChange)="getAppointments()">
+              <ng-template ngbPaginationPrevious>Previous</ng-template>
+              <ng-template ngbPaginationNext>Next</ng-template>
+            </ngb-pagination>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="col-xl-4 col-lg-12">
+    <div *ngIf="_appoint" class="card">
+      <div class="card-body text-center">
+        <div class="modal-body p-4">
+          <div class="text-center">
+            <div class="d-flex align-items-start gap-3">
+              <div>
+                <div class="avatar-lg bg-primary bg-opacity-10 rounded">
+                  <iconify-icon icon="solar:user-heart-bold" class="fs-32 text-primary avatar-title"></iconify-icon>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="card-title mb-1 d-flex align-items-center gap-2">{{ _appoint.startTime | date:"d MMMM y"}}
+                </h4>
+                <h4 class="card-title mb-1 d-flex align-items-center gap-2">
+                  {{ _appoint.startTime | date:"HH:mm" }}
+                </h4>
+                <br>
+              </div>
+            </div>
+
+            <div class=" border-top border-dashed">
+              <br>
+              <p class="text-primary fw-medium fs-20 mb-0"><span class="fs-15 text-muted">
+                  Fee : </span>{{_appoint.currency}} {{_appoint.fee}}
+              </p>
+            </div>
+
+            <div class="mt-3 border-top border-dashed">
+              <br>
+              <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Doctor<span
+                  class="text-dark fw-semibold">{{ user?.lastName+' '+
+                  user?.firstName}}</span></p>
+
+              <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Mobile Number<span
+                  class="text-dark fw-semibold">{{ user?.phone}}</span></p>
+            </div>
+
+            <div class="mt-3 border-top border-dashed">
+              <br>
+              <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Location<span
+                  class="text-dark fw-semibold">{{_appoint.location?.name}}</span></p>
+
+              <p class="text-dark mb-1 fs-14 d-flex justify-content-between">House number<span
+                  class="text-dark fw-semibold">{{_appoint.location?.houseNum}}</span></p>
+
+              <p class="text-dark mb-1 fs-14 d-flex justify-content-between">Type Appointment<span
+                  class="text-dark fw-semibold">{{ formatTypeAppointment(_appoint.typeAppointment) }}</span></p>
+            </div>
+
+            <div *ngIf="_appoint.reasonApplication" class="mt-3 border-top border-dashed"
+              style="text-align: left !important;">
+              <br>
+              <label for="reason" class="form-label">Reason </label>
+              <p><i>{{ _appoint.reasonApplication }}</i></p>
+            </div>
+            <div *ngIf="_appoint.reasonCancellation" class="mt-3 border-top border-dashed"
+              style="text-align: left !important;">
+              <br>
+              <label for="reason" class="form-label">reason of rejection</label>
+              <p><i>{{ _appoint.reasonCancellation }}</i></p>
+            </div>
+            <div *ngIf="_appoint.reasonRejection" class="mt-3 border-top border-dashed"
+              style="text-align: left !important;">
+              <br>
+              <label for="reason" class="form-label">reson of rejection</label>
+              <p><i>{{ _appoint.reasonRejection }}</i></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

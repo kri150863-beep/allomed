@@ -1,0 +1,13 @@
+<page-title subtitle="Hospital" title="Appointments" *ngIf="isOnAppointmentPage()"/>
+
+<div *ngIf="role === 'DOCTOR'">
+  <app-doctor-appointments/>
+</div>
+
+<div *ngIf="role === 'SECRETARY'">
+  <app-secretary-appointments/>
+</div>
+
+<div *ngIf="role === 'PATIENT'">
+  <app-patient-appointments/>
+</div>

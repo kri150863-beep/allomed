@@ -1,0 +1,6 @@
+[submodule "allomed-front"]
+	path = allomed-front
+	url = https://github.com/mvuh1/allomed-front.git
+[submodule "allomed-back"]
+	path = allomed-back
+	url = https://github.com/mvuh1/allomed-back.git

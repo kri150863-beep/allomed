@@ -1,0 +1,87 @@
+.search-container {
+  font-family: 'Arial', sans-serif;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: white;
+}
+
+.search-header h1 {
+  font-size: 24px;
+  color: #3c4043;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.search-filters {
+  display: flex;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-option {
+  padding: 8px 16px;
+  margin-right: 10px;
+  color: #5f6368;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+
+  &:hover {
+    background-color: #f1f3f4;
+  }
+}
+
+.search-input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe1e5;
+  border-radius: 24px;
+  padding: 8px 16px;
+  transition: box-shadow 0.3s;
+
+  &:hover, &:focus-within {
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+  }
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 8px;
+  background-color: transparent;
+}
+
+/* Cache les icônes par défaut */
+tr .action-icons {
+  opacity: 0;
+  pointer-events: none; /* désactive les clics */
+  transition: opacity 0.2s ease;
+}
+
+/* Affiche les icônes quand on survole la ligne */
+tr:hover .action-icons {
+  opacity: 1;
+  pointer-events: auto;
+
+}
+
+/* Style de base */
+.icon-effect {
+  transition: transform 0.3s ease, color 0.3s ease; /* Transition de transformation et couleur */
+}
+
+/* Effet au survol */
+.icon-effect:hover {
+  transform: scale(1.5);  /* Agrandir l'icône */
+  color: #007bff;  /* Changer la couleur au survol */
+}
+
+.color-icon {
+  color: #4c4c5c;
+}

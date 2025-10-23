@@ -1,0 +1,29 @@
+<section class="slider-section">
+  <div class="slider-active slick-style">
+    <div class="single-slider img-bg"
+         *ngFor="let slide of slides"
+         [style.background-image]="'url(' + slide.image + ')'">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-7 col-lg-8 col-md-10">
+            <div class="slider-content">
+              <h1 data-animation="fadeInDown" data-duration="1.5s" data-delay=".5s">
+                {{slide.title}}
+              </h1>
+              <p data-animation="fadeInLeft" data-duration="1.5s" data-delay=".7s">
+                {{slide.description}}
+              </p>
+              <a [href]="slide.buttonLink"
+                 class="btn theme-btn page-scroll"
+                 data-animation="fadeInUp"
+                 data-duration="1.5s"
+                 data-delay=".9s">
+                {{slide.buttonText}}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

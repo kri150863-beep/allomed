@@ -1,0 +1,270 @@
+<div class="card">
+
+  <div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+    <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+      <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+      <div class="lh-1">{{ messageAlert }}</div>
+    </ngb-alert>
+  </div>
+
+  <div class="card-header border-bottom border-dashed">
+    <div class="d-flex align-items-center gap-2">
+      <div class="d-block">
+        <h4 class="card-title mb-0">Experience</h4>
+      </div>
+      <div class="ms-auto" *ngIf="isRouteValid">
+        <a style="cursor: pointer;" data-bs-target="#staticBackdrop"
+          (click)="openModal(addExpertise, { backdrop: 'static', size: 'lg', centered: true })"
+          class="btn btn-soft-primary btn-sm">Add</a>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+
+    @if(experiences?.length===0){
+    <span>No Data !</span>
+    }
+    <div class="row g-3 mt-1">
+      <div *ngFor="let experience of experiences; let i = index"
+        [class.col-xl-6]="!(experiences.length % 2 !== 0 && i === experiences.length - 1)"
+        [class.col-xl-12]="experiences.length % 2 !== 0 && i === experiences.length - 1">
+
+        <div class="d-flex flex-wrap p-2 align-items-start rounded gap-3 border position-relative">
+
+          <img [src]="experience.img || '/assets/images/dr-profile/h-3.svg'" alt="" class="avatar-xl">
+          <div class="flex-grow-1" style="line-height: 1; margin: 0;">
+            <p class="text-dark fw-semibold fs-16" style="margin: 0;">{{experience.title}}</p>
+            <p class="text-dark fw-medium fs-14" style="margin: 0;">{{experience.organisation}}</p>
+            <p class="fw-medium fs-13" style="margin: 0;">{{ _formatExperience(experience.fromDate, experience.tillDate)
+              }}</p>
+          </div>
+          <div class="flex-grow-1">
+            <p class="mb-1 fw-medium fs-15">{{experience.remark}}</p>
+          </div>
+          <div *ngIf="isRouteValid" class="ms-auto text-end position-absolute top-0 end-0 p-2">
+            <div ngbDropdown>
+              <a ngbDropdownToggle class="drop-arrow-none cursor-pointer card-drop p-0" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="ti ti-dots-vertical"></i>
+              </a>
+              <div ngbDropdownMenu class="dropdown-menu-end">
+                <a (click)="openModal(editExpertise, { backdrop: 'static', size: 'lg', centered: true }); _update(experience)"
+                  class="dropdown-item cursor-pointer">Edit</a>
+                <a (click)="openModal(deleteExperience, { backdrop: 'static', centered: true })"
+                  data-bs-target="#deleteexperience" class="dropdown-item cursor-pointer">Delete</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <ng-template #deleteExperience let-modal id="deleteexperience" class="modal fade" tabindex="-1" role="dialog"
+          aria-hidden="true">
+          <div class="modal-body p-4">
+            <div class="text-center">
+              <i style="height: 150px;" class="ti ti-alert-circle h1 text-warning"></i>
+              <h4 class="mt-2">Warning</h4>
+              <p class="mt-3">You are about to delete an Experience <span style="color: red;"><strong> {{
+                    experience.title |
+                    uppercase }} </strong></span>Press the DELETE button if you are sure?</p>
+              <div class="row">
+                <div class="col-md-6">
+                  <button type="button" class="btn btn-light" (click)="modal.dismiss()">
+                    Close
+                  </button>
+                </div>
+                <div class="col-md-6">
+                  <button (click)="delete(experience.id)" type="button" class="btn btn-warning"
+                    data-bs-dismiss="modal">Continue</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </ng-template>
+
+        <ng-template class="modal fade" #editExpertise let-modal data-bs-backdrop="static" data-bs-keyboard="false"
+          tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" id="bs-example-modal-lg">
+          <div class="modal-header">
+            <h5 class="modal-title" id="staticBackdropLabel">Edit Experience</h5>
+            <button type="button" class="btn-close" (click)="modal.dismiss()" aria-label="Close"></button>
+          </div>
+
+          <form [formGroup]="experienceFormE" (ngSubmit)="update(experience.id)">
+
+            <div class="modal-body row g-3">
+              <div class="col-lg-6">
+                <label for="title" class="form-label">Post / Title / Position</label>
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="title"
+                    [ngClass]="{ 'is-invalid': submittedE && formValuesE['title'].errors }"
+                    placeholder="Enter the title" formControlName="title">
+                </div>
+                <div *ngIf="submittedE && formValuesE['title'].errors" class="invalid-feedback">
+                  <span *ngIf="formValuesE['title'].errors['required']">Title is required.</span>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <label for="organisation" class="form-label">Organisation</label>
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="organisation"
+                    [ngClass]="{ 'is-invalid': submittedE && formValuesE['organisation'].errors }"
+                    placeholder="Enter the organisation" formControlName="organisation">
+                </div>
+                <div *ngIf="submittedE && formValuesE['organisation'].errors" class="invalid-feedback">
+                  <span *ngIf="formValuesE['organisation'].errors['required']">Organisation is required.</span>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="mb-3">
+                  <label for="fromDate" class="form-label">From</label>
+                  <input [mask]="'00/0000'" type="text" placeholder="eg: 01/2022" formControlName="fromDate"
+                    class="form-control" data-toggle="input-mask" id="fromDate"
+                    [ngClass]="{ 'is-invalid': submittedE && formValuesE['fromDate'].errors }"
+                    data-mask-format="00/0000">
+                </div>
+
+                <div *ngIf="submittedE && formValuesE['fromDate'].errors" class="invalid-feedback">
+                  <span *ngIf="formValuesE['fromDate'].errors['required']">Required.</span>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="mb-3">
+                  <label for="tillDate" class="form-label form-switch d-inline-flex align-items-center gap-1">
+                    <span style="margin-left: -25px;">
+                      Till &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                      <input type="checkbox" formControlName="isChecked" (change)="onCheckboxChange($event)"
+                        class="form-check-input" id="customSwitch1">
+                      Check if Present work!
+                    </span>
+                  </label>
+                  <input [mask]="'00/0000'" type="text" placeholder="eg: 01/2022" formControlName="tillDate"
+                    class="form-control" data-toggle="input-mask" id="tillDate"
+                    [readonly]="formValuesE['isChecked'].value"
+                    [ngClass]="{ 'is-invalid': submittedE && formValuesE['tillDate'].errors && !formValuesE['isChecked'].value }"
+                    data-mask-format="00/0000">
+                </div>
+
+                <div *ngIf="submittedE && formValuesE['tillDate'].errors && !formValuesE['isChecked'].value"
+                  class="invalid-feedback">
+                  <span *ngIf="formValuesE['tillDate'].errors['required']">Required.</span>
+                </div>
+
+              </div>
+
+              <div class="col-lg-12">
+                <div class="mb-3">
+                  <label for="remark" class="form-label">Remarks</label>
+                  <textarea rows="5" formControlName="remark" class="form-control" id="remark"
+                    placeholder="Enter the remark"></textarea>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="modal-footer">
+              <a href="javascript:void(0);" class="btn btn-light" (click)="modal.dismiss()">Close</a>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+
+          </form>
+
+        </ng-template>
+
+      </div>
+    </div>
+
+  </div>
+
+  <ng-template class="modal fade" #addExpertise let-modal data-bs-backdrop="static" data-bs-keyboard="false"
+    tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" id="bs-example-modal-lg">
+    <div class="modal-header">
+      <h5 class="modal-title" id="staticBackdropLabel">New Experience</h5>
+      <button type="button" class="btn-close" (click)="modal.dismiss()" aria-label="Close"></button>
+    </div>
+
+    <form [formGroup]="experienceForm" (ngSubmit)="save()">
+
+      <div class="modal-body row g-3">
+        <div class="col-lg-6">
+          <label for="title" class="form-label">Post / Title / Position</label>
+          <div class="mb-3">
+            <input type="text" class="form-control" id="title"
+              [ngClass]="{ 'is-invalid': submitted && formValues['title'].errors }" placeholder="Enter the title"
+              formControlName="title">
+          </div>
+          <div *ngIf="submitted && formValues['title'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['title'].errors['required']">Title is required.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <label for="organisation" class="form-label">Organisation</label>
+          <div class="mb-3">
+            <input type="text" class="form-control" id="organisation"
+              [ngClass]="{ 'is-invalid': submitted && formValues['organisation'].errors }"
+              placeholder="Enter the organisation" formControlName="organisation">
+          </div>
+          <div *ngIf="submitted && formValues['organisation'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['organisation'].errors['required']">Organisation is required.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="fromDate" class="form-label">From</label>
+            <input [mask]="'00/0000'" type="text" placeholder="eg: 01/2022" formControlName="fromDate"
+              class="form-control" data-toggle="input-mask" id="fromDate"
+              [ngClass]="{ 'is-invalid': submitted && formValues['fromDate'].errors }" data-mask-format="00/0000">
+          </div>
+
+          <div *ngIf="submitted && formValues['fromDate'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['fromDate'].errors['required']">Required.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="tillDate" class="form-label form-switch d-inline-flex align-items-center gap-1">
+              <span style="margin-left: -25px;">
+                Till &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                <input type="checkbox" formControlName="isChecked" (change)="onCheckboxChange($event)"
+                  class="form-check-input" id="customSwitch1">
+                Check if Present work!
+              </span>
+            </label>
+            <input [mask]="'00/0000'" type="text" placeholder="eg: 01/2022" formControlName="tillDate"
+              class="form-control" data-toggle="input-mask" id="tillDate" [readonly]="formValues['isChecked'].value"
+              [ngClass]="{ 'is-invalid': submitted && formValues['tillDate'].errors && !formValues['isChecked'].value }"
+              data-mask-format="00/0000">
+          </div>
+
+          <div *ngIf="submitted && formValues['tillDate'].errors && !formValues['isChecked'].value"
+            class="invalid-feedback">
+            <span *ngIf="formValues['tillDate'].errors['required']">Required.</span>
+          </div>
+
+        </div>
+
+        <div class="col-lg-12">
+          <div class="mb-3">
+            <label for="remark" class="form-label">Remarks</label>
+            <textarea rows="5" formControlName="remark" class="form-control" id="remark"
+              placeholder="Enter the remark"></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <a href="javascript:void(0);" class="btn btn-light" (click)="modal.dismiss()">Close</a>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </div>
+
+    </form>
+
+  </ng-template>
+</div>

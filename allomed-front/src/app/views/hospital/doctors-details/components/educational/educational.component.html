@@ -1,0 +1,225 @@
+<div class="card">
+
+  <div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+    <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+      <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+      <div class="lh-1">{{ messageAlert }}</div>
+    </ngb-alert>
+  </div>
+
+  <div class="card-header border-bottom border-dashed">
+    <div class="d-flex align-items-center gap-2">
+      <div class="d-block">
+        <h4 class="card-title mb-0">Educational Qualifications</h4>
+      </div>
+      <div class="ms-auto" *ngIf="isRouteValid">
+        <a style="cursor: pointer;" data-bs-target="#staticBackdrop"
+          (click)="openModal(static, { backdrop: 'static', size: 'lg', centered: true })"
+          class="btn btn-soft-primary btn-sm">Add</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+
+    <div class="row g-3">
+      @if(educationals?.length===0){
+        <span>No Data !</span>
+      }
+      <div *ngFor="let educational of educationals; let i = index"
+        [class.col-lg-6]="!(educationals.length % 2 !== 0 && i === educationals.length - 1)"
+        [class.col-lg-12]="educationals.length % 2 !== 0 && i === educationals.length - 1">
+
+        <div class="d-flex p-2 rounded align-items-center gap-2 border position-relative">
+          <div class="avatar avatar-lg bg-primary-subtle d-flex align-items-center justify-content-center rounded">
+            <iconify-icon icon="solar:map-point-school-bold" class="text-primary fs-32"></iconify-icon>
+          </div>
+          <div>
+            <p class="text-muted fw-medium mb-1 fs-15">{{educational.title | uppercase}}</p>
+            <p class="text-dark fw-medium mb-0 fs-15">{{educational.yearCertified}}, {{ educational.awardedBy }}</p>
+            <p class="text-muted fw-medium mb-0 fs-12">{{educational.remark}}</p>
+          </div>
+
+          <div *ngIf="isRouteValid" class="ms-auto text-end position-absolute top-0 end-0 p-2">
+            <div ngbDropdown>
+              <a ngbDropdownToggle class="drop-arrow-none cursor-pointer card-drop p-0" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="ti ti-dots-vertical"></i>
+              </a>
+              <div ngbDropdownMenu class="dropdown-menu-end">
+                <a (click)="openModal(Edit, { backdrop: 'static', size: 'lg', centered: true }); _update(educational)"
+                  data-bs-target="#Edit" class="dropdown-item cursor-pointer">Edit</a>
+                <a (click)="openModal(deleteEdication, { backdrop: 'static', centered: true })" data-bs-target="#deleteEdication"
+                  class="dropdown-item cursor-pointer">Delete</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #deleteEdication let-modal id="deleteEdication" class="modal fade" tabindex="-1" role="dialog"
+          aria-hidden="true">
+          <div class="modal-body p-4">
+            <div class="text-center">
+              <i style="height: 150px;" class="ti ti-alert-circle h1 text-warning"></i>
+              <h4 class="mt-2">Warning</h4>
+              <p class="mt-3">You are about to delete an education <span style="color: red;"><strong> {{
+                    educational.title |
+                    uppercase }} </strong></span>Press the DELETE button if you are sure?</p>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <button type="button" class="btn btn-light" (click)="modal.dismiss()">
+                    Close
+                  </button>
+                </div>
+                <div class="col-md-6">
+                  <button (click)="delete(educational.id)" type="button" class="btn btn-warning"
+                    data-bs-dismiss="modal">Continue</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </ng-template>
+
+
+        <ng-template class="modal fade modal-dialog" #Edit let-modal data-bs-backdrop="static" data-bs-keyboard="false"
+          tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" role="dialog">
+          <div class="modal-header">
+            <h5 class="modal-title" id="staticBackdropLabel">Edit Educational</h5>
+            <button type="button" class="btn-close" (click)="modal.dismiss()" aria-label="Close"></button>
+          </div>
+
+          <form [formGroup]="educationalFormE" (ngSubmit)="update(educational.id)">
+
+            <div class="modal-body">
+              <div class="col-lg-12">
+                <label for="title" class="form-label">Degree / Diploma / Certificate Title</label>
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="title"
+                    [ngClass]="{ 'is-invalid': submittedE && formValuesE['title'].errors }"
+                    placeholder="Enter the title" formControlName="title">
+                </div>
+                <div *ngIf="submittedE && formValuesE['title'].errors" class="invalid-feedback">
+                  <span *ngIf="formValuesE['title'].errors['required']">Title is required.</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="mb-3">
+                    <label for="awardedBy" class="form-label">Institute / Collage / University</label>
+                    <input type="text" class="form-control" id="awardedBy"
+                      [ngClass]="{ 'is-invalid': submittedE && formValuesE['awardedBy'].errors }"
+                      placeholder="Enter the awardedBy" formControlName="awardedBy">
+                  </div>
+                  <div *ngIf="submittedE && formValuesE['awardedBy'].errors" class="invalid-feedback">
+                    <span *ngIf="formValuesE['awardedBy'].errors['required']">required.</span>
+                  </div>
+                </div>
+
+                <div class="col-lg-6">
+                  <div class="mb-3">
+                    <label for="yearCertified" class="form-label">Year of certification</label>
+                    <input [mask]="'0000'" type="text" placeholder="eg: 2022" formControlName="yearCertified"
+                      class="form-control" data-toggle="input-mask" id="yearCertified"
+                      [ngClass]="{ 'is-invalid': submittedE && formValuesE['yearCertified'].errors }"
+                      data-mask-format="0000">
+                  </div>
+
+                  <div *ngIf="submittedE && formValuesE['yearCertified'].errors" class="invalid-feedback">
+                    <span *ngIf="formValuesE['yearCertified'].errors['required']">Year Certified is required.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-12">
+                <div class="mb-3">
+                  <label for="remark" class="form-label">Remarks</label>
+                  <textarea rows="5" formControlName="remark" class="form-control" id="remark"
+                    placeholder="Enter the remark">{{ educational.remarks }}</textarea>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="modal-footer">
+              <a class="btn btn-light cursor-pointer" (click)="modal.dismiss()">Close</a>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+
+          </form>
+        </ng-template>
+      </div>
+
+    </div>
+  </div>
+
+  <ng-template style="width: 500px" class="modal fade modal-dialog" #static let-modal data-bs-backdrop="static"
+    data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" id="centermodal">
+    <div class="modal-header">
+      <h5 class="modal-title" id="staticBackdropLabel">New Educational</h5>
+      <button type="button" class="btn-close" (click)="modal.dismiss()" aria-label="Close"></button>
+    </div>
+
+    <form [formGroup]="educationalForm" (ngSubmit)="save()">
+
+      <div class="modal-body">
+        <div class="col-lg-12">
+          <label for="title" class="form-label">Degree / Diploma / Certificate Title</label>
+          <div class="mb-3">
+            <input type="text" class="form-control" id="title"
+              [ngClass]="{ 'is-invalid': submitted && formValues['title'].errors }" placeholder="Enter the title"
+              formControlName="title">
+          </div>
+          <div *ngIf="submitted && formValues['title'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['title'].errors['required']">Title is required.</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="mb-3">
+              <label for="awardedBy" class="form-label">Institute / Collage / University</label>
+              <input type="text" class="form-control" id="awardedBy"
+                [ngClass]="{ 'is-invalid': submitted && formValues['awardedBy'].errors }"
+                placeholder="Enter the awardedBy" formControlName="awardedBy">
+            </div>
+            <div *ngIf="submitted && formValues['awardedBy'].errors" class="invalid-feedback">
+              <span *ngIf="formValues['awardedBy'].errors['required']">required.</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="mb-3">
+              <label for="yearCertified" class="form-label">Year of certification</label>
+              <input [mask]="'0000'" type="text" placeholder="eg: 2022" formControlName="yearCertified"
+                class="form-control" data-toggle="input-mask" id="yearCertified"
+                [ngClass]="{ 'is-invalid': submitted && formValues['yearCertified'].errors }" data-mask-format="0000">
+            </div>
+
+            <div *ngIf="submitted && formValues['yearCertified'].errors" class="invalid-feedback">
+              <span *ngIf="formValues['yearCertified'].errors['required']">Year Certified is required.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="mb-3">
+            <label for="remark" class="form-label">Remarks</label>
+            <textarea rows="5" formControlName="remark" class="form-control" id="remark"
+              placeholder="Enter the remark"></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <a href="javascript:void(0);" class="btn btn-light" (click)="modal.dismiss()">Close</a>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </div>
+
+    </form>
+  </ng-template>
+
+</div>

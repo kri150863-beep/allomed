@@ -1,0 +1,101 @@
+<page-title title="Doctors" subtitle="User" />
+
+<div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+  <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+    <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+    <div class="lh-1">{{ messageAlert }}</div>
+  </ngb-alert>
+</div>
+
+
+<div class="row">
+
+  <div class="card">
+    <div class="card-header d-flex align-items-center justify-content-between border-bottom border-light">
+      <h4 class="header-title mb-0">List</h4>
+      <div class="w-50 mb-0 mx-auto search-input-container">
+        <input type="text" class="search-input" [(ngModel)]="searchText"
+          placeholder="Search by name, gender or email ...">
+        <i class="ti ti-search fs-22"></i>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover text-nowrap mb-0">
+          <thead class="bg-light-subtle">
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone Number</th>
+              <th>Specialty</th>
+              <th>Address</th>
+              <th>Gender</th>
+              <th>Country</th>
+              <th>City</th>
+              <th>Years of Experience</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="doctors.length === 0">
+              <td colspan="12" class="text-center">
+                No data!
+              </td>
+            </tr>
+            <tr *ngFor="let item of doctors | searchSecretary:searchText | sortById:'desc'">
+
+              <td>
+
+                <img [src]="item.img" alt="" class="avatar-sm rounded-circle me-2">
+
+                {{ item.lastName || '' }} {{ item.firstName }}
+              </td>
+              <td>{{item.email}}</td>
+              <td>{{item.phone ?? '/' }}</td>
+              <td>{{item.speciality?.displayName }}</td>
+              <td>{{ item.address ?? '/' }}</td>
+              <td> {{ item.gender | uppercase }} </td>
+              <td> {{ item.country ?? '/' }} </td>
+              <td>{{ item.city ?? '/' }}</td>
+              <td>{{ 'xx Year(s)' }}</td>
+              <td>
+                @if (item.enabled) {
+                <span class="badge bg-success fs-11 p-1">ANABLED</span>
+                } @else {
+                <span class="badge bg-danger fs-11 p-1">DISABLED</span>
+                }
+              </td>
+              <td>
+                <div ngbDropdown class="cursor-pointer flex-shrink-0 text-muted">
+                  <a ngbDropdownToggle class="drop-arrow-none fs-20 link-reset" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <i class="ti ti-dots-vertical"></i>
+                  </a>
+                  <div ngbDropdownMenu class="dropdown-menu-end">
+                    <a ngbDropdownItem (click)="showDoctorProfile(item.id)"><i class="ti ti-brand-opera me-1"></i>Show
+                      profile</a>
+                    <a ngbDropdownItem (click)="anabledDesabled(item.id, item.enabled)"><i
+                        class="ti ti-user-cancel me-1"></i>
+                      {{ item.enabled ? 'Disable' : 'Enable' }}
+                    </a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="doctors.length > 0 && totalPages > 1">
+          <br>
+          <ngb-pagination class="d-flex justify-content-end" [collectionSize]="collectionSize" [(page)]="page"
+            [pageSize]="pageSize" [maxSize]="2" [rotate]="true" [ellipses]="true" (pageChange)="getDoctors()">
+            <ng-template ngbPaginationPrevious>Previous</ng-template>
+            <ng-template ngbPaginationNext>Next</ng-template>
+          </ngb-pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+.navbar {
+  position: relative;
+  padding: 0.5rem 1rem;
+  display: flex;
+  /* Add this */
+  flex-wrap: wrap;
+  /* Add this */
+
+  .navbar-toggler {
+    margin-left: auto; // Keeps toggle button on right
+    border: none;
+    padding: 0.5rem;
+    order: 2;
+    /* Add this to ensure proper order */
+
+    .toggler-icon {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background: #333;
+      margin: 5px 0;
+    }
+  }
+
+  .sub-menu-bar {
+    width: 100%;
+    /* Full width by default */
+    order: 3;
+    /* Add this to ensure proper order */
+
+    @media (min-width: 992px) {
+      width: auto;
+      /* Auto width on desktop */
+      margin-left: auto;
+      /* Pushes menu to the right */
+    }
+
+    @media (max-width: 991px) {
+      &.show {
+        display: block;
+        background: #fff;
+        padding: 1rem;
+      }
+    }
+
+    .navbar-nav {
+      display: flex;
+      flex-direction: column;
+      /* Stack items vertically on mobile */
+
+      @media (min-width: 992px) {
+        flex-direction: row;
+        /* Horizontal layout on desktop */
+        justify-content: flex-end;
+        /* Right-align items */
+        margin-left: auto;
+        /* Extra push to right */
+      }
+
+      @media (max-width: 991px) {
+        width: 100%;
+
+        .nav-item {
+          margin: 0;
+
+          a {
+            display: block;
+            padding: 0.5rem 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.nav-item.active a {
+  color: #6896c9;
+  font-weight: 500;
+}
+
+.color-cursor {
+  color: white;
+  cursor: pointer;
+}

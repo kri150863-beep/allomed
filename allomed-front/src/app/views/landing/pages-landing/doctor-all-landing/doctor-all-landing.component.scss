@@ -1,0 +1,277 @@
+.doctor-search-container {
+  padding: 40px 60px;
+  background: #f8f9fa;
+  border-radius: 50px;
+  margin: 30px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.doctor{
+  margin-top: 70px;
+}
+
+.red-color {
+  color: #f12335;
+}
+
+.search-header h2 {
+  color: #f12335;
+  margin-bottom: 10px;
+  font-size: 2.4rem;
+}
+
+.search-header p {
+  color: #6B7280;
+  margin-top: -10px;
+  font-size: medium;
+}
+
+.search-box {
+  max-width: 600px;
+  margin-top: 50px;
+  margin-bottom: 25px;
+}
+
+.search-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50px;
+  padding: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  color: #6896c9;
+  font-size: 18px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  padding: 15px 20px 15px 50px;
+  font-size: 14px;
+  border-radius: 50px;
+  outline: none;
+}
+
+.search-btn {
+  background: #6896c9;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.search-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+.search-btn:hover::before {
+  left: 0;
+}
+
+.search-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+.doctors {
+  text-align: center;
+  padding: 0;
+  background: #f8f9fa;
+  border-radius: 20px;
+  margin: 30px 0;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  height: 220px;
+  cursor: pointer;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.doctors:hover .cover-image {
+  transform: scale(1.05);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(104, 150, 201, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icon-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-text:hover {
+  transform: scale(1.05);
+}
+
+.icon-text i {
+  font-size: 2rem;
+  color: white;
+}
+
+.icon-text p {
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 0;
+  text-align: center;
+  margin-top: -10px;
+}
+
+.doctors:hover .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.profile-btn {
+  background: #6896c9;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.profile-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+  z-index: 0;
+}
+
+.profile-btn:hover::before {
+  left: 0;
+}
+
+.profile-btn:hover {
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.1);
+  transform: scale(1.01);
+}
+
+.profile-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+.doctor-desc {
+  padding-left: 15px;
+  margin-top: -20px;
+}
+
+.name-doctor {
+  color: #6896c9;
+  cursor: pointer;
+}
+
+.speciality {
+  margin-top: -10px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.prev i {
+  transition: transform 0.3s ease;
+  margin-right: 12px;
+}
+
+.next i {
+  transition: transform 0.3s ease;
+  margin-left: 12px;
+}
+
+.next.disabled, .prev.disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.prev, .next, .paginate {
+  font-size: 18px;
+  font-weight: 500;
+  color: #6896c9;
+  font-family: sans-serif, "Raleway";
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 100px auto 0;
+  max-width: 700px;
+  width: 100%;
+}
+
+.nav-links .prev:hover i {
+  transform: translateX(-10px);
+}
+
+.nav-links .next:hover i {
+  transform: translateX(10px);
+}
+
+.line-height {
+  line-height: 30px;
+}

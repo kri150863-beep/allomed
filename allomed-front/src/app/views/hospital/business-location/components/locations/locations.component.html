@@ -1,0 +1,309 @@
+<div class="card">
+
+  <div *ngIf="showAlert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+    <ngb-alert [dismissible]="false" type="{{ typeAlert }}" class="d-flex align-items-center mb-0" role="alert">
+      <iconify-icon icon="{{ icon }}" class="fs-20 me-1"></iconify-icon>
+      <div class="lh-1">{{ messageAlert }}</div>
+    </ngb-alert>
+  </div>
+
+  <div class="card-header border-bottom border-dashed">
+    <div class="d-flex align-items-center gap-2">
+      <div class="d-block">
+        <h4 class="card-title mb-0">Location</h4>
+      </div>
+      <div class="ms-auto">
+        <a style="cursor: pointer;" data-bs-target="#staticBackdrop"
+          (click)="openModal(addLocation, { backdrop: 'static', size: 'lg', centered: true })"
+          class="btn btn-soft-primary btn-sm">Add</a>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+
+    <div class="row g-3 mt-1">
+      @for (location of locations; track $index) {
+      <div class="col-xl-12">
+
+        <div class="d-flex flex-wrap p-2 align-items-start rounded gap-3 border position-relative">
+          <div class="avatar avatar-lg bg-primary-subtle d-flex align-items-center justify-content-center rounded">
+            <iconify-icon icon="solar:map-point-wave-bold-duotone" class="text-primary fs-32"></iconify-icon>
+          </div>
+
+          <div class="flex-grow-1">
+            <p class="text-dark fw-semibold mb-1 fs-16">{{ location.name | uppercase }}</p>
+            <p class="text-dark fw-medium mb-1 fs-14">{{ location.houseNum +', '+ location.area +', '+
+              location.district+', '+ location.state +(location.state?',':'') }} {{ location.country }}, {{
+              location.postCode }}</p>
+            <hr>
+            <p class="text-dark fw-bold mb-1 fs-14">Your availability at this location</p>
+            <br>
+            <div class="d-flex flex-wrap gap-2">
+              @for (day of location.days | keepOrder; track day.key) {
+              <button routerLinkActive="router-link-active" type="button"
+                [routerLink]="['availability', location.id, day.key]"
+                [ngClass]="day.value ? 'btn btn-primary' : 'btn btn-outline-primary'">
+                {{ day.key | capitalizeFirst }}
+              </button>
+              }
+            </div>
+          </div>
+
+          <div class="ms-auto text-end position-absolute top-0 end-0 p-2">
+            <div ngbDropdown>
+              <a ngbDropdownToggle class="drop-arrow-none cursor-pointer card-drop p-0" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="ti ti-dots-vertical"></i>
+              </a>
+              <div ngbDropdownMenu class="dropdown-menu-end">
+                <a (click)="openModal(editLocation, { backdrop: 'static', size: 'lg', centered: true }, _update(location))"
+                  class="dropdown-item cursor-pointer">Edit</a>
+                <a (click)="openModal(deleteLocation, { backdrop: 'static', centered: true })"
+                  class="dropdown-item cursor-pointer">Delete</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <ng-template class="modal fade" #editLocation let-modal data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" id="bs-example-modal-lg">
+        <div class="modal-header">
+          <h5 class="modal-title" id="staticBackdropLabel">Edit Location</h5>
+          <button type="button" class="btn-close" (click)="modal.dismiss()" aria-label="Close"></button>
+        </div>
+
+        <form [formGroup]="locationFormE" (ngSubmit)="update(location.id)">
+
+          <div class="modal-body row g-3">
+            <div class="col-lg-12">
+              <div class="mb-3">
+                <label for="name" class="form-label">Location Name</label>
+                <input type="text" class="form-control" id="name"
+                  [ngClass]="{ 'is-invalid': submittedE && formValuesE['name'].errors }" placeholder="Enter the name"
+                  formControlName="name">
+              </div>
+              <div *ngIf="submittedE && formValuesE['name'].errors" class="invalid-feedback">
+                <span *ngIf="formValues['name'].errors['required']">name Name is required.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="houseNum" class="form-label">House No / Building / Street</label>
+                <input type="number" class="form-control"
+                  [ngClass]="{ 'is-invalid': submittedE && formValuesE['houseNum'].errors }" id="houseNum"
+                  placeholder="Enter your house Number" formControlName="houseNum">
+              </div>
+              <div *ngIf="submittedE && formValuesE['houseNum'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['houseNum'].errors['required']">house Number Code is required.</span>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="area" class="form-label">Area / Locality / Village</label>
+                <input type="text" class="form-control" id="area"
+                  [ngClass]="{ 'is-invalid': submittedE && formValuesE['area'].errors }" placeholder="Enter your area"
+                  formControlName="area">
+              </div>
+              <div *ngIf="submittedE && formValuesE['area'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['area'].errors['required']">Area Name is required.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="district" class="form-label">District</label>
+                <input type="text" class="form-control" id="district"
+                  [ngClass]="{ 'is-invalid': submittedE && formValuesE['district'].errors }"
+                  placeholder="Enter your district" formControlName="district">
+              </div>
+              <div *ngIf="submittedE && formValuesE['district'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['district'].errors['required']">district is required.</span>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="state" class="form-label">State (Optional)</label>
+                <input type="text" class="form-control" id="state" placeholder="Enter your state"
+                  formControlName="state">
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <select class="form-control" formControlName="country" data-choices name="country" id="country">
+                  <option *ngIf="!countries?.length" disabled>Loading...</option>
+                  <option *ngFor="let c of countries" [value]="c.name">
+                    {{ c.name }}
+                  </option>
+                </select>
+              </div>
+              <div *ngIf="submittedE && formValuesE['country'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['country'].errors['required']">Select a counrty.</span>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label for="postCode" class="form-label">Post Code</label>
+                <input type="number" class="form-control"
+                  [ngClass]="{ 'is-invalid': submittedE && formValuesE['postCode'].errors }" id="postCode"
+                  placeholder="Enter your postCode" formControlName="postCode">
+              </div>
+              <div *ngIf="submittedE && formValuesE['postCode'].errors" class="invalid-feedback">
+                <span *ngIf="formValuesE['postCode'].errors['required']">Post Code is required.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <a class="btn btn-light cursor-pointer" (click)="modal.dismiss()">Close</a>
+            @if(loading){
+            <button class="btn btn-primary" type="button" disabled>
+              <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+              Loading...
+            </button>
+            } @else {
+            <button class="btn btn-primary" type="submit">Save changes</button>
+            }
+          </div>
+        </form>
+
+      </ng-template>
+
+      <ng-template #deleteLocation let-modal id="deleteLocation" class="modal fade" tabindex="-1" role="dialog"
+        aria-hidden="true">
+        <div class="modal-body p-4">
+          <div class="text-center">
+            <i style="height: 150px;" class="ti ti-alert-circle h1 text-warning"></i>
+            <h4 class="mt-2">Warning</h4>
+            <p class="mt-3">You are about to delete Location <span style="color: red;"><strong> {{
+                  location.name |
+                  uppercase }} </strong></span>Press the DELETE button if you are sure?</p>
+            <div class="row">
+              <div class="col-md-6">
+                <button type="button" class="btn btn-light" (click)="modal.dismiss()">
+                  Close
+                </button>
+              </div>
+              <div class="col-md-6">
+                <button (click)="delete(location.id)" type="button" class="btn btn-warning"
+                  data-bs-dismiss="modal">Continue</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </ng-template>
+      }
+    </div>
+
+  </div>
+
+  <ng-template class="modal fade" #addLocation let-modal data-bs-backdrop="static" data-bs-keyboard="false"
+    tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" id="bs-example-modal-lg">
+    <div class="modal-header">
+      <h5 class="modal-title" id="staticBackdropLabel">New Location</h5>
+      <button type="button" class="btn-close" (click)="modal.dismiss()" aria-label="Close"></button>
+    </div>
+
+    <form [formGroup]="locationForm" (ngSubmit)="save()">
+
+      <div class="modal-body row g-3">
+        <div class="col-lg-12">
+          <div class="mb-3">
+            <label for="name" class="form-label">Location Name</label>
+            <input type="text" class="form-control" id="name"
+              [ngClass]="{ 'is-invalid': submitted && formValues['name'].errors }" placeholder="Enter the name"
+              formControlName="name">
+          </div>
+          <div *ngIf="submitted && formValues['name'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['name'].errors['required']">name Name is required.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="houseNum" class="form-label">House No / Building / Street</label>
+            <input type="number" class="form-control" id="houseNum"
+              [ngClass]="{ 'is-invalid': submitted && formValues['houseNum'].errors }"
+              placeholder="Enter the house Number" formControlName="houseNum">
+          </div>
+          <div *ngIf="submitted && formValues['houseNum'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['houseNum'].errors['required']">house Number Name is required.</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="area" class="form-label">Area / Locality / Village</label>
+            <input type="text" class="form-control" id="area"
+              [ngClass]="{ 'is-invalid': submitted && formValues['area'].errors }" placeholder="Enter your area"
+              formControlName="area">
+          </div>
+          <div *ngIf="submitted && formValues['area'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['area'].errors['required']">Area Name is required.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="district" class="form-label">District</label>
+            <input type="text" class="form-control" id="district"
+              [ngClass]="{ 'is-invalid': submitted && formValues['district'].errors }" placeholder="Enter your district"
+              formControlName="district">
+          </div>
+          <div *ngIf="submitted && formValues['district'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['district'].errors['required']">district is required.</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="state" class="form-label">State (Optional)</label>
+            <input type="text" class="form-control" id="state" placeholder="Enter your state" formControlName="state">
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="country" class="form-label">Country</label>
+            <select class="form-control" formControlName="country" data-choices name="country" id="country">
+              <option *ngIf="!countries?.length" disabled>Loading...</option>
+              <option *ngFor="let c of countries" [value]="c.name">
+                {{ c.name }}
+              </option>
+            </select>
+          </div>
+          <div *ngIf="submitted && formValues['country'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['country'].errors['required']">Select a counrty.</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="mb-3">
+            <label for="postCode" class="form-label">Post Code</label>
+            <input type="number" class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && formValues['postCode'].errors }" id="postCode"
+              placeholder="Enter your postCode" formControlName="postCode">
+          </div>
+          <div *ngIf="submitted && formValues['postCode'].errors" class="invalid-feedback">
+            <span *ngIf="formValues['postCode'].errors['required']">Post Code is required.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a class="btn btn-light cursor-pointer" (click)="modal.dismiss()">Close</a>
+        @if(loading){
+        <button class="btn btn-primary" type="button" disabled>
+          <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+          Loading...
+        </button>
+        } @else {
+        <button class="btn btn-primary" type="submit">Save</button>
+        }
+      </div>
+    </form>
+
+  </ng-template>
+</div>

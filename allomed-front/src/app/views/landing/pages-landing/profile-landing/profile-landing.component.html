@@ -1,0 +1,160 @@
+<div class="doctor-profile-container" *ngIf="doctor">
+
+  <div class="p-4 d-flex flex-column flex-md-row align-items-start gap-4 head-content">
+    <div class="photo-card">
+      <img [src]="doctor.img" alt="Doctor photo" class="doctor-photo rounded shadow" />
+    </div>
+
+    <div class="profile-header flex-grow-1">
+
+      <div class="btn-content">
+        <button class="btn profile-btn" [routerLink]="['/book-app/', doctor.username]"
+          [disabled]="ConsultationAvailabilities.length<1">
+          Request an appointment
+        </button>
+      </div>
+
+      <div class="info-content">
+        <h3 class="doctor-name mb-1 red-color">Dr. {{ doctor.lastName }} {{ doctor.firstName }}</h3>
+        <p class="doctor-specialty mb-2 blue-color">{{ doctor.specialty }}</p>
+
+        <p class="doctor-sub mb-4 text-color">
+          {{ doctor.speciality?.displayName }}
+        </p>
+        <p class="doctor-sub mb-4">
+          <span class=" text-color">{{ doctor.email }}</span><br>
+          <span class=" text-color">{{ doctor.phone }}</span><br>
+          <span class=" text-color">{{ doctor.country }} {{ doctor.city ?  '- '+doctor.city : '' }}</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-4"></div>
+    <div class="col-md-8 col-12">
+      <div>
+
+        <div class="educationals-section biography">
+          <div class="section-header">
+            <span class="title">Biography</span>
+            <span class="line"></span>
+          </div>
+          <p class="text-bio">
+            {{ doctor.bio || ''}}
+          </p>
+        </div>
+        <br>
+
+        <div class="educationals-section">
+          <div class="section-header educational">
+            <span class="title">Educational Qualifications</span>
+            <span class="line"></span>
+          </div>
+          <ul class="educationals-list" *ngIf="educationals && educationals.length>0">
+            <li *ngFor="let e of educationals">
+              <span class="item-title">{{ e.title }} ({{ e.yearCertified }}) :&nbsp;</span>
+              <span class="institution">{{ e.awardedBy }}, {{ e.remark }}</span>
+            </li>
+          </ul>
+          <p *ngIf="educationals && educationals.length<1">No Data!</p>
+        </div>
+        <br>
+
+        <div class="educationals-section">
+          <div class="section-header expertise">
+            <span class="title">Expertises</span>
+            <span class="line"></span>
+          </div>
+
+          <ul class="educationals-list" *ngIf="expertises && expertises.length>0">
+            <li *ngFor="let e of expertises">
+              <span class="item-title">{{ e.name }} :&nbsp;</span>
+              <span class="institution">{{ e.description }}</span>
+            </li>
+          </ul>
+          <p *ngIf="expertises && expertises.length<1">No Data!</p>
+        </div>
+        <br>
+
+        <div class="educationals-section">
+          <div class="section-header experience">
+            <span class="title">Work Experience</span>
+            <span class="line"></span>
+          </div>
+          <ul class="educationals-list" *ngIf="experiences && experiences.length>0">
+            <li *ngFor="let e of experiences">
+              <span class="item-title">{{ e.title }},{{ e.organisation }} from {{ e.fromDate }} till {{ e.tillDate }}
+                :&nbsp;</span>
+              <span class="institution">
+                {{ e.remark }}
+              </span>
+            </li>
+          </ul>
+          <p *ngIf="experiences && experiences.length<1">No Data!</p>
+        </div>
+        <br>
+
+        <div class="educationals-section">
+          <div class="section-header achievement">
+            <span class="title">Achievements</span>
+            <span class="line"></span>
+          </div>
+          <ul class="educationals-list" *ngIf="achievements && achievements.length>0">
+            <li *ngFor="let a of achievements">
+              <span class="item-title">{{ a.title }},&nbsp;</span>
+              <span class="item-title">{{ a.awardedBy }} ({{ a.yearArchivement }}) :&nbsp;{{ a.remark }}</span>
+            </li>
+          </ul>
+          <p *ngIf="achievements && achievements.length<1">No Data!</p>
+        </div>
+        <br>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="availability card mt-4 p-3" *ngFor="let location of ConsultationAvailabilities">
+    <div class="localisation-section">
+
+      <div class="localisation">
+        <p>
+          Consultation at <span class="title">{{ location.location?.name }}</span>&nbsp; |
+          {{ location.location?.area || '' }} {{ location.location?.houseNum+', ' || '' }} {{
+          location.location?.district+', ' ||
+          '' }} {{ location.location?.state+', ' || '' }} {{ location.location?.postCode+', ' || '' }} {{
+          location.location?.country || '' }}
+        </p>
+      </div>
+
+      <div *ngFor="let day of location.days | keyvalue" style="margin-left: 15px;">
+        <span>{{ day.key }}</span>
+
+        <ul class="localisation-list">
+          <li *ngFor="let appointment of day.value">
+            <span class="item-title">
+              <strong>Time : </strong> {{ appointment.startTime.slice(0,5) }} - {{ appointment.endTime.slice(0,5)
+              }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <strong>Fee : </strong> {{ appointment.fee }} {{ appointment.currency?.symbol ||
+              appointment.currency?.code
+              }}
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="availability card mt-4 p-3" *ngIf="ConsultationAvailabilities.length<1">
+    <p>No consultation available!</p>
+  </div>
+  <br>
+
+  <div class="btn-content btn-down">
+    <button class="btn profile-btn" [routerLink]="['/book-app/', doctor.username]"
+      [disabled]="ConsultationAvailabilities.length<1">
+      Request an appointment
+    </button>
+  </div><br>
+</div>
